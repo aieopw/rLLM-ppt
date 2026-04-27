@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>MathAgent 구현 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · BaseAgent</span>
+    <span class="slide-num">13 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>실전 예시: MathAgent</h2>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;flex:1;">
+      <pre style="overflow:auto;"><code class="language-python">class MathAgent(BaseAgent):
+    def __init__(self):
+        self.instruction = (
+            "Let's think step by step, "
+            "and put your final answer within \\boxed{}."
+        )
+        self.messages = []
+
+    def reset(self):
+        self.messages = []
+
+    def update_from_env(self, observation, reward, done, info):
+        if not self.messages:
+            # 에피소드 첫 스텝: 시스템 프롬프트 추가
+            self.messages.append({
+                "role": "system",
+                "content": self.instruction
+            })
+        self.messages.append({
+            "role": "user",
+            "content": observation
+        })
+
+    def update_from_model(self, response) -> Action:
+        self.messages.append({
+            "role": "assistant",
+            "content": response.text
+        })
+        return Action(value=response.text)
+
+    @property
+    def chat_completions(self):
+        return self.messages</code></pre>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card">
+          <div class="card-title">에피소드 흐름</div>
+          <p>① <code>reset()</code> — 메시지 초기화<br>
+          ② <code>update_from_env(question)</code> — 시스템 + 질문 추가<br>
+          ③ Engine이 LLM 호출<br>
+          ④ <code>update_from_model(resp)</code> — 응답 저장 + Action 반환<br>
+          ⑤ <code>env.step(action)</code> — 보상 계산</p>
+        </div>
+        <div class="card green">
+          <div class="card-title">설계 포인트</div>
+          <p>자기수정(self-correction)이 필요하면 <code>update_from_env</code>에서
+          환경의 피드백("오답, 다시 시도")을 messages에 추가하면 된다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">멀티-턴 지원</div>
+          <p>messages 히스토리를 유지하므로 멀티-턴 대화 자동 지원. max_steps=3이면 최대 3번 시도 가능.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(12)">← 이전</a>
+    <span class="nav-counter">13 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(14)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

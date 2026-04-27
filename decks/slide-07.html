@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>RL 개념 매핑 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.action-box { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:14px 18px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 1 · 철학</span>
+    <span class="slide-num">7 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>강화학습 연구자 관점에서의 rLLM</h2>
+    <p class="muted">RL을 알고 있다면 rLLM은 놀랍도록 익숙하다.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>기존 RL 개념</th>
+          <th>rLLM 컴포넌트</th>
+          <th>설명</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>환경 (Environment)</strong></td>
+          <td><code>BaseEnv</code></td>
+          <td><code>env.step()</code> → <code>BaseEnv.step()</code> — 완전히 동일한 Gymnasium 인터페이스</td>
+        </tr>
+        <tr>
+          <td><strong>정책 (Policy)</strong></td>
+          <td><code>BaseAgent</code></td>
+          <td>LLM이 정책 함수 역할. 관찰(observation) → 행동(action)</td>
+        </tr>
+        <tr>
+          <td><strong>에피소드 (Episode)</strong></td>
+          <td>Trajectory</td>
+          <td>한 번의 에이전트-환경 상호작용 전체 기록</td>
+        </tr>
+        <tr>
+          <td><strong>학습 루프</strong></td>
+          <td><code>AgentTrainer</code></td>
+          <td>trajectory 수집 → 어드밴티지 계산 → 정책 업데이트 반복</td>
+        </tr>
+        <tr>
+          <td><strong>행동 공간</strong></td>
+          <td>자연어 텍스트</td>
+          <td>LLM이 생성하는 텍스트가 곧 행동 (이산/연속 공간 대신)</td>
+        </tr>
+        <tr>
+          <td><strong>관찰 공간</strong></td>
+          <td>텍스트 / 도구 실행 결과</td>
+          <td>문제 설명, 코드 실행 결과, 검색 결과 등</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="action-box">
+      <h3 style="margin-bottom:8px;">핵심 차이: 행동 공간이 자연어</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:#8b949e;margin-bottom:4px;">전통 RL</div>
+          <code style="font-size:13px;">정책(상태) → 숫자 [0, 1, 2, ...]</code>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#8b949e;margin-bottom:4px;">rLLM RL</div>
+          <code style="font-size:13px;">정책(상태) → 텍스트 "Step 1: \boxed{42}..."</code>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(6)">← 이전</a>
+    <span class="nav-counter">7 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(8)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

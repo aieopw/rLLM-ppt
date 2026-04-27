@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>컴포넌트 전체 지도 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 8 · 마무리</span>
+    <span class="slide-num">40 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>컴포넌트 전체 지도</h2>
+    <div class="diagram" style="flex:1;font-size:12.5px;line-height:1.8;">
+<span class="or">사용자가 정의하는 것</span>
+├── <span class="hl">BaseAgent</span>  (정책: 메시지 구성 + 응답 파싱)
+└── <span class="hl">BaseEnv</span>    (환경: 태스크 제공 + 보상 반환)
+          │
+          ▼ (또는 SDK 방식: <span class="gr">agent_run_func</span> + traced 클라이언트)
+          │
+<span class="or">rLLM이 처리하는 것</span>
+├── <span class="hl">AgentExecutionEngine</span>
+│     비동기 병렬 trajectory 수집 (수백 개 동시)
+│     종료 조건 관리 (ENV_DONE / MAX_STEPS / TRUNCATION / TIMEOUT)
+│
+└── <span class="hl">AgentTrainer</span>
+      RL 학습 루프 (8단계 자동 실행)
+      ├── 배치 준비 + rollout 생성
+      ├── Rejection Sampling (선택)
+      ├── 어드밴티지 계산 (<span class="gr">GRPO</span> / PPO / RLOO)
+      └── 모델 업데이트
+              │
+              ▼
+      <span class="or">학습 백엔드</span>
+      └── <span class="hl">verl</span> (권장)
+            ├── FSDP        (~70B, 소규모, 연구)
+            └── Megatron-LM (70B+, 대규모, 프로덕션)
+
+<span class="or">에이전트 실행 프레임워크</span> (rLLM SDK로 연결)
+└── LangGraph / SmolAgent / OpenAI Agents SDK / Google ADK / Strands
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(39)">← 이전</a>
+    <span class="nav-counter">40 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(41)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

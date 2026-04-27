@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>부록 D: 커뮤니티 활용 사례 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.case-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:1; }
+.case-card { background:#161b22; border:1px solid #30363d; border-radius:8px; padding:12px 16px; }
+.case-card h3 { font-size:13.5px; margin-bottom:5px; }
+.case-card p { font-size:12.5px; color:#8b949e; line-height:1.5; }
+.case-card .badge { margin-bottom:6px; }
+.case-card-wide { grid-column: 1 / -1; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">부록 D · 커뮤니티 사례</span>
+    <span class="slide-num">45 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>부록 D. 커뮤니티 활용 사례</h2>
+
+    <div class="case-grid">
+      <div class="case-card">
+        <span class="badge blue">Alibaba</span>
+        <h3>Tongyi DeepResearch</h3>
+        <p>딥 리서치 에이전트. 복잡한 질문에 대해 웹 검색, 문서 분석, 종합 보고서 작성을 자동화.
+        rLLM으로 검색 전략과 분석 품질을 RL로 최적화.</p>
+      </div>
+
+      <div class="case-card">
+        <span class="badge orange">ICLR'26</span>
+        <h3>PettingLLMs</h3>
+        <p>멀티에이전트 시나리오에서 LLM 에이전트 행동 연구.
+        여러 에이전트가 협력·경쟁하는 환경에서 rLLM의 멀티에이전트 학습 기능 활용.</p>
+      </div>
+
+      <div class="case-card">
+        <span class="badge green">RL 환경</span>
+        <h3>Terminal-Bench-RL</h3>
+        <p>터미널 명령어 실행, 파일 조작 등 장기 호라이즌 태스크.
+        수십 스텝에 걸친 복잡한 에이전트 행동.
+        rLLM의 <strong>stepwise_advantage</strong>로 각 명령어 단계별 크레딧 할당.</p>
+      </div>
+
+      <div class="case-card">
+        <span class="badge green">환경 스케일링</span>
+        <h3>SETA</h3>
+        <p>다양한 복잡도의 환경에서 에이전트 성능 연구.
+        환경 난이도를 점진적으로 증가시키는 커리큘럼 학습.
+        rLLM의 <code>BaseEnv</code>를 상속하여 커스텀 환경 구현.</p>
+      </div>
+
+      <div class="case-card case-card-wide">
+        <span class="badge purple">수학 AI</span>
+        <h3>Princeton Goedel Team — 수학 정리 증명 에이전트</h3>
+        <p>Lean 4 증명 어시스턴트와 통합. 단계적 증명 생성 + 자기수정. tinker 시절 rLLM으로 구현.
+        RL로 증명 전략을 개선하여 형식 수학 정리 자동 증명.</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(44)">← 이전</a>
+    <span class="nav-counter">45 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(46)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM이 해결하는 문제 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.split-box { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; }
+.zone { border-radius:10px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; }
+.zone.user { background:rgba(88,166,255,.06); border:1.5px solid rgba(88,166,255,.25); }
+.zone.rllm { background:rgba(63,185,80,.06); border:1.5px solid rgba(63,185,80,.25); }
+.zone-label { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.zone.user .zone-label { color:#58a6ff; }
+.zone.rllm .zone-label { color:#3fb950; }
+.zone h3 { font-size:18px; margin-bottom:0; }
+.zone.user h3 { color:#58a6ff; }
+.zone.rllm h3 { color:#3fb950; }
+.zone ul { padding-left:18px; }
+.zone li { font-size:14px; color:#e6edf3; margin-bottom:6px; line-height:1.5; }
+.arrow-center { display:flex; align-items:center; justify-content:center; font-size:32px; color:#30363d; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 0 · 오프닝</span>
+    <span class="slide-num">4 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <div>
+      <h2>rLLM이 해결하는 문제</h2>
+      <p class="lead" style="font-size:18px;margin-top:4px;">
+        <span class="highlight">"에이전트(무엇을 학습시킬 것인가)만 정의하면, 나머지 인프라는 rLLM이 처리한다."</span>
+      </p>
+    </div>
+
+    <div class="split-box">
+      <div class="zone user">
+        <div class="zone-label">사용자 영역</div>
+        <h3>무엇을 학습시킬 것인가?</h3>
+        <ul>
+          <li>에이전트 로직 <code>BaseAgent</code></li>
+          <li>환경 &amp; 보상 함수 <code>BaseEnv</code></li>
+          <li>도메인 지식 (수학, 코드, 검색…)</li>
+        </ul>
+        <div style="font-size:13px;color:#8b949e;margin-top:auto;">
+          → RL 알고리즘 & 도메인에 집중
+        </div>
+      </div>
+
+      <div class="zone rllm">
+        <div class="zone-label">rLLM 영역</div>
+        <h3>어떻게 학습시킬 것인가?</h3>
+        <ul>
+          <li>Trajectory 수집 자동화</li>
+          <li>비동기 병렬화 (수백 개 동시)</li>
+          <li>분산 학습 인프라 (verl 백엔드)</li>
+          <li>RL 최적화 루프 (GRPO / PPO / RLOO)</li>
+        </ul>
+        <div style="font-size:13px;color:#8b949e;margin-top:auto;">
+          → 인프라 엔지니어링 자동 처리
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <p>사용자 코드: 보통 <strong>50~100줄</strong>.
+        직접 구현 시 필요한 수천 줄의 인프라 코드를 rLLM이 대신한다.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(3)">← 이전</a>
+    <span class="nav-counter">4 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(5)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

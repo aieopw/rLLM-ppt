@@ -1,0 +1,341 @@
+/* ===== rLLM Deck — Shared Stylesheet ===== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0d1117;
+  --bg-card:   #161b22;
+  --bg-code:   #161b22;
+  --border:    #30363d;
+  --text:      #e6edf3;
+  --text-muted:#8b949e;
+  --blue:      #58a6ff;
+  --green:     #3fb950;
+  --orange:    #d29922;
+  --red:       #f85149;
+  --purple:    #bc8cff;
+  --font-ui:   system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'Consolas', 'Monaco', 'Courier New', monospace;
+  --slide-w:   1280px;
+  --slide-h:   720px;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: #000;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  color: var(--text);
+}
+
+/* ── Slide Shell ── */
+.slide {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  /* scale to fit viewport */
+  transform-origin: top left;
+}
+
+/* Progress bar */
+.progress {
+  position: absolute;
+  top: 0; left: 0;
+  height: 3px;
+  background: var(--blue);
+  transition: width .3s ease;
+}
+
+/* ── Header ── */
+.slide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 32px 10px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.slide-header .section-tag {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: rgba(88,166,255,.1);
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+.slide-header .slide-num {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Body ── */
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 48px 20px;
+  overflow: hidden;
+  gap: 16px;
+}
+
+/* ── Typography ── */
+h1 {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text);
+}
+h2 {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--blue);
+  margin-bottom: 4px;
+}
+p, li {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.lead {
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.highlight { color: var(--green); font-weight: 700; }
+.blue { color: var(--blue); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+.muted { color: var(--text-muted); }
+
+/* ── Code blocks ── */
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+  padding: 14px 18px;
+}
+pre code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  background: none !important;
+  padding: 0 !important;
+}
+code {
+  font-family: var(--font-mono);
+  font-size: .88em;
+  background: rgba(110,118,129,.15);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+
+/* ── Diagram / ASCII art ── */
+.diagram {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  color: var(--text-muted);
+  white-space: pre;
+}
+.diagram .hl { color: var(--blue); }
+.diagram .gr { color: var(--green); }
+.diagram .or { color: var(--orange); }
+
+/* ── Tables ── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+th {
+  background: var(--bg-card);
+  color: var(--blue);
+  font-weight: 600;
+  padding: 8px 14px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+td {
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.5;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(88,166,255,.04); }
+
+/* ── Cards ── */
+.cards {
+  display: grid;
+  gap: 14px;
+}
+.cards.cols-2 { grid-template-columns: 1fr 1fr; }
+.cards.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+.cards.cols-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+.card .card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--blue);
+  margin-bottom: 6px;
+}
+.card p, .card li {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.card.green { border-color: var(--green); }
+.card.orange { border-color: var(--orange); }
+.card.red { border-color: var(--red); }
+.card.purple { border-color: var(--purple); }
+
+/* ── Two-column layout ── */
+.cols {
+  display: grid;
+  gap: 24px;
+  flex: 1;
+}
+.cols.c2 { grid-template-columns: 1fr 1fr; }
+.cols.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.cols.c6040 { grid-template-columns: 3fr 2fr; }
+.cols.c4060 { grid-template-columns: 2fr 3fr; }
+
+/* ── Callout / Quote ── */
+.callout {
+  background: rgba(88,166,255,.07);
+  border-left: 4px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 18px;
+}
+.callout.green { background: rgba(63,185,80,.07); border-color: var(--green); }
+.callout.orange { background: rgba(210,153,34,.07); border-color: var(--orange); }
+.callout.red { background: rgba(248,81,73,.07); border-color: var(--red); }
+.callout p { font-size: 15px; }
+
+/* ── Badge / Pill ── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-right: 4px;
+}
+.badge.blue  { background: rgba(88,166,255,.15); color: var(--blue); }
+.badge.green { background: rgba(63,185,80,.15);  color: var(--green); }
+.badge.orange{ background: rgba(210,153,34,.15); color: var(--orange); }
+.badge.red   { background: rgba(248,81,73,.15);  color: var(--red); }
+
+/* ── List styles ── */
+ul, ol { padding-left: 20px; }
+ul li, ol li { margin-bottom: 5px; }
+ul.clean { list-style: none; padding-left: 0; }
+ul.clean li::before { content: '›'; color: var(--blue); margin-right: 8px; }
+
+/* ── Step list ── */
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li {
+  counter-increment: step;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+.steps li::before {
+  content: counter(step);
+  min-width: 24px; height: 24px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ── Navigation bar ── */
+.slide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 32px 14px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color .15s, color .15s;
+}
+.nav-btn:hover { border-color: var(--blue); color: var(--blue); }
+.nav-btn.disabled { opacity: .3; pointer-events: none; }
+.nav-counter { font-size: 13px; color: var(--text-muted); min-width: 56px; text-align: center; }
+
+/* ── Title slide specifics ── */
+.title-slide .slide-body {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+}
+.title-slide h1 { font-size: 48px; }
+.title-slide .subtitle { font-size: 22px; color: var(--text-muted); }
+.title-slide .meta { font-size: 14px; color: var(--text-muted); margin-top: 8px; }
+
+/* ── Section divider slide ── */
+.section-divider .slide-body {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.section-divider .section-num {
+  font-size: 72px;
+  font-weight: 800;
+  color: rgba(88,166,255,.15);
+  line-height: 1;
+}
+.section-divider h2 { font-size: 36px; }
+
+/* ── Responsive scaling ── */
+@media (max-width: 1320px) {
+  .slide { transform: scale(calc(min(100vw, 177.8vh) / 1280)); }
+}

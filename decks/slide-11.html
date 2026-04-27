@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BaseAgent 인터페이스 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · BaseAgent</span>
+    <span class="slide-num">11 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>BaseAgent — 반드시 구현할 인터페이스</h2>
+
+    <pre style="flex:1;overflow:auto;"><code class="language-python">from rllm import BaseAgent
+from rllm.data import Action
+
+class MyAgent(BaseAgent):
+
+    def reset(self) -> None:
+        """새 에피소드 시작 시 내부 상태 초기화."""
+        self.messages = []
+
+    def update_from_env(self, observation, reward, done, info) -> None:
+        """환경으로부터 피드백을 받아 메시지 히스토리 업데이트.
+
+        observation : 환경이 보내는 관찰값 (문제 텍스트, 도구 실행 결과 등)
+        reward      : 이 스텝의 보상 (첫 스텝은 0.0)
+        done        : 에피소드 종료 여부
+        info        : 추가 메타데이터
+        """
+        self.messages.append({"role": "user", "content": observation})
+
+    def update_from_model(self, response) -> Action:
+        """LLM 응답을 받아 행동(Action)으로 변환.
+
+        실제 행동값 추출이 이 메서드의 핵심 책임이다.
+        """
+        self.messages.append({"role": "assistant", "content": response.text})
+        return Action(value=response.text)
+
+    @property
+    def chat_completions(self):
+        """LLM에 전달할 메시지 목록. AgentExecutionEngine이 읽어간다."""
+        return self.messages</code></pre>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(10)">← 이전</a>
+    <span class="nav-counter">11 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(12)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

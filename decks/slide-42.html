@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>부록 A: 에이전트 프레임워크 비교 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">부록 A · 에이전트 프레임워크</span>
+    <span class="slide-num">42 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>부록 A. 에이전트 프레임워크 상세 비교</h2>
+
+    <table style="font-size:13px;">
+      <thead>
+        <tr><th>프레임워크</th><th>핵심 추상화</th><th>제어 흐름</th><th>학습 곡선</th><th>적합한 상황</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LangGraph</strong></td>
+          <td>상태 머신 (노드+엣지)</td>
+          <td>사람이 미리 설계</td>
+          <td><span class="badge orange">중상</span></td>
+          <td>복잡한 워크플로우, 예측 가능성 중요</td>
+        </tr>
+        <tr>
+          <td><strong>SmolAgent</strong></td>
+          <td>코드 생성 기반 실행</td>
+          <td>LLM이 동적 결정</td>
+          <td><span class="badge green">낮음</span></td>
+          <td>빠른 프로토타입, 동적 문제 해결</td>
+        </tr>
+        <tr>
+          <td><strong>OpenAI Agents SDK</strong></td>
+          <td>함수 도구 호출</td>
+          <td>LLM + 규칙</td>
+          <td><span class="badge green">낮음</span></td>
+          <td>OpenAI 생태계, 단순 도구 사용</td>
+        </tr>
+        <tr>
+          <td><strong>Google ADK</strong></td>
+          <td>에이전트 계층 구조</td>
+          <td>멀티에이전트 오케스트레이션</td>
+          <td><span class="badge orange">중간</span></td>
+          <td>Google 생태계, 멀티에이전트</td>
+        </tr>
+        <tr>
+          <td><strong>Strands</strong></td>
+          <td>스트리밍 에이전트</td>
+          <td>실시간 반응형</td>
+          <td><span class="badge orange">중간</span></td>
+          <td>스트리밍, 실시간 처리, Amazon Bedrock</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout green" style="margin-top:8px;">
+      <p><strong>rLLM SDK는 위 어느 프레임워크와도 조합 가능하다.</strong>
+      에이전트 실행 로직은 선택한 프레임워크가, RL 학습 인프라는 rLLM이 담당.
+      LangGraph: <code>ChatOpenAI(async_client=traced)</code> 한 줄 교체. SmolAgent: <code>OpenAIServerModel(api_base=rllm_url)</code></p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(41)">← 이전</a>
+    <span class="nav-counter">42 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(43)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

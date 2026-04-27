@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>예제 + 디버깅 팁 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 7 · 실습 가이드</span>
+    <span class="slide-num">38 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>난이도별 참고 예제</h3>
+        <table>
+          <thead><tr><th>난이도</th><th>예제</th><th>시작점</th></tr></thead>
+          <tbody>
+            <tr><td>⭐ 입문</td><td>GSM8K 수학 추론</td><td><code>rllm train gsm8k</code></td></tr>
+            <tr><td>⭐ 입문</td><td>Tinker RL 경량 실험</td><td>공식 문서 Tinker 예제</td></tr>
+            <tr><td>⭐⭐ 중급</td><td>LangGraph RAG</td><td>공식 문서 SDK 예제</td></tr>
+            <tr><td>⭐⭐⭐ 고급</td><td>Solver-Judge 멀티에이전트</td><td>공식 문서 Solver-Judge</td></tr>
+            <tr><td>⭐⭐⭐ 고급</td><td>Geo3K VLM 기반</td><td>공식 문서 VLM 예제</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>디버깅 팁 — 먼저 소규모로 테스트</h3>
+        <pre style="overflow:auto;"><code class="language-python">import asyncio
+from rllm.env import AgentExecutionEngine
+
+# AgentExecutionEngine을 직접 사용하여
+# 단일 trajectory 확인
+engine = AgentExecutionEngine(
+    engine_name="openai",  # 외부 API로 빠른 테스트
+    agent_class=MyAgent,
+    env_class=MyEnv,
+    max_steps=3,
+)
+tasks = [{"question": "1+1=?", "answer": "2"}]
+trajectories = asyncio.run(
+    engine.execute_tasks(tasks)
+)
+print(trajectories[0])  # trajectory 내용 확인</code></pre>
+
+        <div class="callout green">
+          <p><strong>권장 순서</strong>: <code>engine_name="openai"</code>로 단일 GPU 디버깅 → 정상 동작 확인 후 → verl 분산 학습으로 확장</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(37)">← 이전</a>
+    <span class="nav-counter">38 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(39)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

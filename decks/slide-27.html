@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Solver-Judge — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.sj-layout { display:grid; grid-template-columns:3fr 2fr; gap:16px; flex:1; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 5 · 고급 기능</span>
+    <span class="slide-num">27 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>멀티에이전트 학습: Solver-Judge 워크플로우</h2>
+
+    <div class="sj-layout">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="diagram" style="font-size:12px;">
+데이터셋 ──► <span class="hl">Solver</span> (풀이 생성)
+                    │
+                    │ 풀이
+                    ▼
+             <span class="gr">Judge</span> (풀이 평가)
+                    │
+           ┌────────┴────────┐
+           ▼                 ▼
+    <span class="hl">Solver 학습</span>         <span class="gr">Judge 학습</span>
+  (더 좋은 풀이)      (더 정확한 평가)
+           │                 │
+           └────────┬────────┘
+                    │ 반복
+                    ▼
+        </div>
+
+        <pre><code class="language-python">trainer = AgentTrainer(
+    workflow_class=SolverJudgeWorkflow,
+    workflow_args={
+        "solver_class": SolverAgent,
+        "judge_class": JudgeAgent,
+    },
+    train_dataset=dataset,
+    config={
+        # 역할별 다른 RL 알고리즘
+        "traj_group_adv_estimator_map": {
+            "solver": "grpo",      # 그룹 상대 어드밴티지
+            "judge": "reinforce",  # 기본 정책 기울기
+        }
+    },
+    backend="verl",
+)
+trainer.train()</code></pre>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="callout green">
+          <p><strong>아이디어</strong>: 보상 함수 자체를 또 다른 LLM(Judge)이 담당하고, Solver와 Judge를 <strong>동시에 RL로 최적화</strong>한다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Per-role 어드밴티지</div>
+          <p><strong>Solver → GRPO</strong><br>같은 문제에 여러 풀이를 비교해 상대 어드밴티지 계산</p>
+          <p style="margin-top:6px;"><strong>Judge → REINFORCE</strong><br>각 평가의 절대적 품질을 학습</p>
+        </div>
+        <div class="card orange">
+          <div class="card-title">장점</div>
+          <p>사람이 보상 함수를 설계하지 않아도 됨.<br>Solver와 Judge가 함께 발전 → 상호 개선.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(26)">← 이전</a>
+    <span class="nav-counter">27 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(28)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

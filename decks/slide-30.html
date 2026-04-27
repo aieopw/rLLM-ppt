@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>VLM + LoRA — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 5 · 고급 기능</span>
+    <span class="slide-num">30 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>VLM 학습 + LoRA 파인튜닝</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>Vision-Language Model (VLM) 학습</h3>
+        <pre><code class="language-python"># verl 백엔드에서 공식 지원
+trainer = AgentTrainer(
+    agent_class=VLMAgent,  # 이미지+텍스트 처리
+    env_class=Geo3KEnv,    # 기하학 문제 (이미지 포함)
+    config={...},
+    backend="verl",
+)
+trainer.train()</code></pre>
+        <div class="card green">
+          <div class="card-title">지원 모델</div>
+          <p>Qwen-2.5-VL, Kimi-VL 등 OpenAI 호환 멀티모달 모델</p>
+        </div>
+        <div class="card">
+          <div class="card-title">활용 사례: Geo3K</div>
+          <p>기하학 도형 이미지를 입력으로 받아 수학적 추론 수행. rLLM으로 RL 학습.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>LoRA 파인튜닝</h3>
+        <pre><code class="language-yaml"># verl 백엔드 설정
+actor_rollout_ref:
+  actor:
+    lora_rank: 16
+    lora_alpha: 32
+    lora_target_modules:
+      - q_proj
+      - v_proj</code></pre>
+        <div class="card green">
+          <div class="card-title">LoRA 장점</div>
+          <p>전체 파라미터 대신 저랭크 행렬만 학습<br>→ GPU 메모리 사용량 대폭 감소<br>→ 소수 GPU로도 대형 모델 RL 학습 가능</p>
+        </div>
+        <div class="callout">
+          <p><strong>overlong_filter</strong>: <code>rllm.agent.overlong_filter: true</code><br>
+          잘린(TRUNCATION/TIMEOUT) trajectory의 gradient 기여를 0으로 설정하여 불완전한 데이터 제거.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(29)">← 이전</a>
+    <span class="nav-counter">30 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(31)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

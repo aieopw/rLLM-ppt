@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>GRPO 동작 원리 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.rollout-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+.rollout-box { background:#161b22; border:1px solid #30363d; border-radius:8px;
+  padding:12px; text-align:center; }
+.rollout-box.correct { border-color:#3fb950; background:rgba(63,185,80,.05); }
+.rollout-box.wrong   { border-color:#f85149; background:rgba(248,81,73,.05); }
+.r-label { font-size:11px; color:#8b949e; margin-bottom:6px; }
+.r-text  { font-size:12px; font-family:monospace; color:#e6edf3; margin-bottom:8px; }
+.r-reward { font-size:14px; font-weight:700; }
+.r-adv { font-size:13px; font-weight:700; margin-top:6px; }
+.correct .r-reward { color:#3fb950; }
+.wrong   .r-reward { color:#f85149; }
+.correct .r-adv { color:#3fb950; }
+.wrong   .r-adv { color:#f85149; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · GRPO</span>
+    <span class="slide-num">18 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>GRPO 동작 원리 — Critic 없이 어드밴티지 계산</h2>
+    <p class="muted">같은 프롬프트로 n개의 rollout을 생성하여 <strong>그룹 내 상대 비교</strong>로 어드밴티지를 계산한다.</p>
+
+    <div class="rollout-grid">
+      <div class="rollout-box correct">
+        <div class="r-label">Rollout 1</div>
+        <div class="r-text">\boxed{42}</div>
+        <div class="r-reward">reward = 1.0</div>
+        <div class="r-adv">A = +0.5 ↑</div>
+      </div>
+      <div class="rollout-box wrong">
+        <div class="r-label">Rollout 2</div>
+        <div class="r-text">\boxed{41}</div>
+        <div class="r-reward">reward = 0.0</div>
+        <div class="r-adv">A = −0.5 ↓</div>
+      </div>
+      <div class="rollout-box correct">
+        <div class="r-label">Rollout 3</div>
+        <div class="r-text">\boxed{42}</div>
+        <div class="r-reward">reward = 1.0</div>
+        <div class="r-adv">A = +0.5 ↑</div>
+      </div>
+      <div class="rollout-box wrong">
+        <div class="r-label">Rollout 4</div>
+        <div class="r-text">\boxed{43}</div>
+        <div class="r-reward">reward = 0.0</div>
+        <div class="r-adv">A = −0.5 ↓</div>
+      </div>
+    </div>
+
+    <div class="diagram" style="font-size:13px;margin-top:8px;">
+그룹 평균 보상 μ = (1.0 + 0.0 + 1.0 + 0.0) / 4 = <span class="or">0.5</span>
+표준편차  σ = 0.5
+
+어드밴티지 A_i = (r_i − μ) / σ
+  Rollout 1:  (1.0 − 0.5) / 0.5 = <span class="gr">+1.0  →  이 응답 확률 높이기 (강화)</span>
+  Rollout 2:  (0.0 − 0.5) / 0.5 = <span class="red">−1.0  →  이 응답 확률 낮추기 (억제)</span>
+    </div>
+
+    <div class="cards cols-2" style="margin-top:4px;">
+      <div class="card green">
+        <div class="card-title">장점</div>
+        <p>Critic 네트워크 불필요 → GPU 메모리 ~50% 절감<br>구현 단순, 대부분 에이전트 RL 실험에 권장</p>
+      </div>
+      <div class="card orange">
+        <div class="card-title">주의</div>
+        <p>그룹 내 분산=0 (모두 성공/실패) → 학습 신호 없음<br>→ Rejection Sampling으로 해결 (Slide 28)</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(17)">← 이전</a>
+    <span class="nav-counter">18 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(19)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

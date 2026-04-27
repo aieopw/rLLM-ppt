@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AgentExecutionEngine — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · AgentExecutionEngine</span>
+    <span class="slide-num">16 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>AgentExecutionEngine — 비동기 병렬 Trajectory 수집</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card green">
+          <div class="card-title">4가지 핵심 책임</div>
+          <p>① 에이전트-환경 루프 실행<br>
+          ② 비동기 병렬화 (수백 개 동시)<br>
+          ③ 토큰 예산 관리 (종료 조건)<br>
+          ④ LLM 백엔드 추상화</p>
+        </div>
+        <div class="card">
+          <div class="card-title">에피소드 종료 조건</div>
+          <p><code>ENV_DONE</code> — env가 done=True 반환<br>
+          <code>MAX_STEPS</code> — 최대 스텝 도달<br>
+          <code>TRUNCATION</code> — 응답 토큰 초과<br>
+          <code>TIMEOUT</code> — 시간 초과<br>
+          <code>ENV_TIMEOUT</code> — env.step() 타임아웃<br>
+          <code>PROMPT_TRUNCATION</code> — 프롬프트 길이 초과</p>
+        </div>
+      </div>
+
+      <div class="diagram" style="font-size:11.5px;">
+<span class="hl">병렬화 아키텍처</span>
+
+AgentTrainer
+  └── Thread(runner)
+        └── asyncio.run(consume())
+              └── async for trajectory in
+                    engine.trajectory_generator()
+                      │
+                      ├── <span class="gr">Semaphore(256)</span>  ← 동시 실행 상한
+                      │
+                      └── run_agent_trajectory_with_retry()
+                            [retry=3]
+                            │
+                            ├── LLM 호출: <span class="or">완전 비동기 (await)</span>
+                            └── Env 호출: <span class="hl">ThreadPoolExecutor</span>
+                                         (블로킹 방지)
+
+<span class="gr">asyncio.as_completed</span>:
+  빠른 trajectory부터 즉시 처리
+  → 느린 에피소드를 기다리지 않음
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(15)">← 이전</a>
+    <span class="nav-counter">16 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(17)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

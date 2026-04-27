@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SmolAgent / OpenAI 연동 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 3 · rLLM SDK</span>
+    <span class="slide-num">22 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>다른 프레임워크 연동 패턴</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div>
+        <h3 style="margin-bottom:8px;">SmolAgent</h3>
+        <pre style="height:calc(100% - 30px);overflow:auto;"><code class="language-python">from smolagents import CodeAgent, OpenAIServerModel
+
+# SmolAgent → rLLM 서버 URL 교체
+model = OpenAIServerModel(
+    model_id="your-model",
+    api_base="http://localhost:8000/v1",
+    api_key="EMPTY",
+)
+agent = CodeAgent(tools=[my_tool], model=model)
+
+async def agent_run_func(
+    question: str, ground_truth: str, **kwargs
+) -> float:
+    result = agent.run(question)
+    return 1.0 if ground_truth in str(result) else 0.0</code></pre>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:8px;">순수 OpenAI 클라이언트</h3>
+        <pre style="height:calc(100% - 30px);overflow:auto;"><code class="language-python">from rllm.sdk import get_chat_client
+from rllm.reward import math_reward_fn
+
+def rollout(question: str, ground_truth: str, **kwargs) -> float:
+    # openai.OpenAI() → get_chat_client() 한 줄 교체
+    client = get_chat_client(
+        base_url="http://localhost:8000/v1",
+        api_key="EMPTY"
+    )
+    response = client.chat.completions.create(
+        model="deepseek-r1-distill-qwen-1.5b",
+        messages=[
+            {"role": "system",
+             "content": "Solve step by step. Put answer in \\boxed{}."},
+            {"role": "user", "content": question},
+        ],
+    )
+    return float(math_reward_fn(
+        response.choices[0].message.content,
+        ground_truth
+    ))</code></pre>
+      </div>
+    </div>
+
+    <div style="margin-top:4px;">
+      <div class="callout green">
+        <p><strong>호환 프레임워크</strong>: OpenAI 호환 인터페이스를 사용하는 모든 프레임워크와 동작 —
+        LangGraph, SmolAgent, OpenAI Agents SDK, Google ADK, Strands, 순수 openai 클라이언트</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(21)">← 이전</a>
+    <span class="nav-counter">22 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(23)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

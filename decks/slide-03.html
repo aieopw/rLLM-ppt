@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>RL 연구자가 LLM을 만났을 때 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 0 · 오프닝</span>
+    <span class="slide-num">3 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>강화학습 연구자가 LLM을 만났을 때</h2>
+    <div class="callout" style="margin-bottom:4px;">
+      <p>"GRPO 알고리즘을 LLM에 적용해보고 싶다. 근데 trajectory는 어떻게 수집하지?
+      병렬로 에피소드를 돌리려면? GPU가 여러 개인데 분산 학습은?"</p>
+    </div>
+    <p style="font-size:14px;color:#8b949e;">RL 알고리즘 자체는 논문으로 이해할 수 있다. 하지만
+      <strong style="color:#e6edf3;">LLM을 RL 환경에 연결하는 인프라</strong>는 전혀 다른 문제다.</p>
+
+    <table>
+      <thead><tr><th>직접 구현하면 만나는 벽</th><th>난이도</th></tr></thead>
+      <tbody>
+        <tr><td>LLM 비동기 추론 + 수백 개 에피소드 병렬 실행</td>
+            <td><span class="badge orange">높음</span></td></tr>
+        <tr><td>멀티-GPU 분산 학습 설정 (FSDP, Megatron-LM)</td>
+            <td><span class="badge red">매우 높음</span></td></tr>
+        <tr><td>생성(rollout)과 학습 단계의 GPU 자원 스케줄링</td>
+            <td><span class="badge red">매우 높음</span></td></tr>
+        <tr><td>trajectory 수집 → 어드밴티지 계산 → 모델 업데이트 파이프라인</td>
+            <td><span class="badge orange">높음</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout red" style="margin-top:4px;">
+      <p>이 인프라를 처음부터 직접 짜는 것은 <strong>수백~수천 줄의 엔지니어링</strong>이다.
+        그리고 이 코드를 짜는 동안 정작 연구하고 싶은 RL 알고리즘 실험은 뒤로 밀린다.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(2)">← 이전</a>
+    <span class="nav-counter">3 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(4)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>설치 + CLI 시작 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 7 · 실습 가이드</span>
+    <span class="slide-num">35 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>설치 + 코드 없이 바로 시작</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h3>설치</h3>
+        <pre><code class="language-bash"># GPU 학습용 (verl 백엔드 포함) — 권장
+uv pip install "rllm[verl] @ git+https://github.com/rllm-org/rllm.git"
+
+# 또는 pip
+pip install "rllm[verl] @ git+https://github.com/rllm-org/rllm.git"</code></pre>
+
+        <div class="card orange">
+          <div class="card-title">요구사항</div>
+          <p>Python ≥ 3.11<br>CUDA 12.1+ (GPU 학습 시)</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h3>내장 벤치마크로 바로 시작 (50개 이상)</h3>
+        <pre><code class="language-bash"># 1. 모델 설정
+rllm model setup
+
+# 2. 사전 평가 (학습 전 성능 확인)
+rllm eval gsm8k
+
+# 3. RL 학습 시작
+rllm train gsm8k
+
+# 4. 학습 후 평가
+rllm eval gsm8k</code></pre>
+
+        <table>
+          <thead><tr><th>벤치마크</th><th>태스크 유형</th></tr></thead>
+          <tbody>
+            <tr><td><code>gsm8k</code></td><td>초등 수학 추론</td></tr>
+            <tr><td><code>math</code></td><td>고등 수학 추론</td></tr>
+            <tr><td><code>aime</code></td><td>경시대회 수학</td></tr>
+            <tr><td><code>humaneval</code></td><td>코드 생성</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(34)">← 이전</a>
+    <span class="nav-counter">35 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(36)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>최소 코드 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 1 · 철학</span>
+    <span class="slide-num">9 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>사용자가 작성하는 코드 — 전부</h2>
+    <p class="muted">rLLM을 사용한 수학 추론 RL 학습의 전체 사용자 코드. 아래가 전부다.</p>
+
+    <pre><code class="language-python">from rllm import BaseAgent, BaseEnv, AgentTrainer
+from rllm.data import Action
+from rllm.reward import math_reward_fn
+
+# ── 1. 정책(Policy) 정의 ──────────────────────────────────────────────
+class MathAgent(BaseAgent):
+    def reset(self):
+        self.messages = []
+
+    def update_from_env(self, observation, reward, done, info):
+        if not self.messages:
+            self.messages.append({"role": "system",
+                                   "content": "Solve step by step. Put final answer in \\boxed{}."})
+        self.messages.append({"role": "user", "content": observation})
+
+    def update_from_model(self, response) -> Action:
+        self.messages.append({"role": "assistant", "content": response.text})
+        return Action(value=response.text)
+
+    @property
+    def chat_completions(self):
+        return self.messages
+
+# ── 2. 환경 & 보상 함수 정의 ─────────────────────────────────────────
+class MathEnv(BaseEnv):
+    @staticmethod
+    def from_dict(env_args):
+        return MathEnv(question=env_args["question"], answer=env_args["answer"])
+
+    def reset(self):
+        return self.question, {}
+
+    def step(self, action: Action):
+        reward = math_reward_fn(action.value, self.answer)  # 정답: 1.0, 오답: 0.0
+        return "", reward, True, False, {}
+
+# ── 3. 학습 시작 (나머지는 모두 rLLM이 처리) ──────────────────────────
+trainer = AgentTrainer(
+    agent_class=MathAgent, env_class=MathEnv,
+    train_dataset=train_ds, val_dataset=val_ds,
+    config={"algorithm.adv_estimator": "grpo",
+            "model.path": "Qwen/Qwen2.5-7B-Instruct"},
+    backend="verl",
+)
+trainer.train()  # trajectory 수집 → 병렬화 → 분산 학습 → RL 업데이트 모두 자동</code></pre>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(8)">← 이전</a>
+    <span class="nav-counter">9 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(10)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

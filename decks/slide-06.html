@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>관심사 분리 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.soc-layout { display:flex; flex-direction:column; gap:6px; flex:1; }
+.soc-box { border-radius:10px; padding:16px 22px; }
+.soc-user { background:rgba(88,166,255,.06); border:2px solid rgba(88,166,255,.3); }
+.soc-rllm { background:rgba(63,185,80,.06); border:2px solid rgba(63,185,80,.3); }
+.soc-header { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.soc-tag { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  padding:3px 10px; border-radius:10px; }
+.soc-user .soc-tag { background:rgba(88,166,255,.15); color:#58a6ff; }
+.soc-rllm .soc-tag { background:rgba(63,185,80,.15); color:#3fb950; }
+.soc-q { font-size:16px; font-weight:700; }
+.soc-user .soc-q { color:#58a6ff; }
+.soc-rllm .soc-q { color:#3fb950; }
+.soc-items { display:flex; gap:12px; }
+.soc-item { flex:1; background:#0d1117; border-radius:8px; padding:10px 14px; }
+.soc-item .item-title { font-size:13px; font-weight:600; color:#e6edf3; margin-bottom:4px; }
+.soc-item .item-desc  { font-size:12px; color:#8b949e; line-height:1.5; }
+.arrow-row { text-align:center; font-size:18px; color:#30363d; line-height:1; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 1 · 철학</span>
+    <span class="slide-num">6 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>관심사 분리 (Separation of Concerns)</h2>
+    <p class="muted">rLLM의 모든 설계 결정은 하나의 원칙에서 출발한다.</p>
+
+    <div class="soc-layout">
+      <div class="soc-box soc-user">
+        <div class="soc-header">
+          <span class="soc-tag">사용자 영역</span>
+          <span class="soc-q">"무엇을 학습시킬 것인가?"</span>
+        </div>
+        <div class="soc-items">
+          <div class="soc-item">
+            <div class="item-title">BaseAgent</div>
+            <div class="item-desc">어떤 메시지를 LLM에 보낼지<br>LLM 응답을 어떤 행동으로 해석할지</div>
+          </div>
+          <div class="soc-item">
+            <div class="item-title">BaseEnv</div>
+            <div class="item-desc">어떤 태스크를 풀어야 하는지<br>얼마나 잘 풀었는지 (보상 함수)</div>
+          </div>
+          <div class="soc-item">
+            <div class="item-title">도메인 지식</div>
+            <div class="item-desc">수학, 코드 생성, 검색, 문서 분석…<br>연구하고 싶은 RL 알고리즘</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arrow-row">↓ rLLM이 이 경계를 자동으로 연결 ↓</div>
+
+      <div class="soc-box soc-rllm">
+        <div class="soc-header">
+          <span class="soc-tag">rLLM 영역</span>
+          <span class="soc-q">"어떻게 학습시킬 것인가?"</span>
+        </div>
+        <div class="soc-items">
+          <div class="soc-item">
+            <div class="item-title">AgentExecutionEngine</div>
+            <div class="item-desc">Trajectory 수집<br>비동기 병렬화 (수백 개 동시)</div>
+          </div>
+          <div class="soc-item">
+            <div class="item-title">AgentTrainer</div>
+            <div class="item-desc">RL 최적화 루프<br>어드밴티지 계산 → 모델 업데이트</div>
+          </div>
+          <div class="soc-item">
+            <div class="item-title">verl 백엔드</div>
+            <div class="item-desc">분산 멀티-GPU 학습<br>FSDP / Megatron-LM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <p><strong>결론</strong>: 사용자는 도메인 지식(무엇)에만 집중하고, 시스템 엔지니어링(어떻게)은 rLLM이 담당한다.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(5)">← 이전</a>
+    <span class="nav-counter">6 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(7)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

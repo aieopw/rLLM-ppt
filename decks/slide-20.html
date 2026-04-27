@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Traced 클라이언트 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 3 · rLLM SDK</span>
+    <span class="slide-num">20 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>핵심 아이디어: Traced 클라이언트</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="callout green">
+          <p><strong>핵심</strong>: 기존 LLM 클라이언트를 rLLM의 "추적(traced)" 클라이언트로 교체한다.<br>
+          인터페이스는 <code>openai.OpenAI</code>와 완전히 동일하면서 모든 LLM 호출을 자동 기록한다.</p>
+        </div>
+
+        <pre><code class="language-python">from rllm.sdk import get_chat_client, get_chat_client_async
+
+# 동기 traced 클라이언트
+client = get_chat_client(
+    base_url="http://localhost:8000/v1",
+    api_key="EMPTY"
+)
+
+# 비동기 traced 클라이언트
+async_client = get_chat_client_async(
+    base_url="http://localhost:8000/v1",
+    api_key="EMPTY"
+)</code></pre>
+
+        <div class="callout">
+          <p>이 클라이언트를 기존 에이전트에 주입하면 끝. 에이전트 로직은 단 한 줄도 바꾸지 않는다.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <h3>agent_run_func 시그니처</h3>
+        <pre><code class="language-python">async def agent_run_func(
+    **kwargs  # 데이터셋 레코드의 모든 필드
+) -> float:   # 반환값: 보상 (RL 학습 신호)
+
+    # 1. traced 클라이언트 생성
+    client = get_chat_client_async(...)
+
+    # 2. 기존 에이전트 코드 실행 (변경 없음)
+    result = await my_existing_agent(client, **kwargs)
+
+    # 3. 보상 계산 후 반환
+    return compute_reward(result, kwargs["answer"])</code></pre>
+
+        <div class="card green">
+          <div class="card-title">자동으로 처리되는 것</div>
+          <p>• traced 클라이언트가 LLM 호출을 자동 추적<br>
+          • trajectory DataProto 자동 수집<br>
+          • agent_run_func의 float 반환값 → 보상으로 사용</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(19)">← 이전</a>
+    <span class="nav-counter">20 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(21)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

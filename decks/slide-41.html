@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>다음 단계 + Q&A — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.next-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+.next-card { background:#161b22; border-radius:8px; padding:14px 16px;
+  display:flex; flex-direction:column; gap:8px; }
+.next-card h3 { font-size:14px; }
+.next-card ul { padding-left:16px; }
+.next-card li { font-size:12.5px; color:#8b949e; margin-bottom:5px; }
+.qa-box { background:rgba(88,166,255,.06); border:1.5px solid rgba(88,166,255,.2);
+  border-radius:10px; padding:14px 20px; text-align:center; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 8 · 마무리</span>
+    <span class="slide-num">41 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>다음 단계 제안</h2>
+
+    <div class="next-grid">
+      <div class="next-card" style="border:1px solid rgba(63,185,80,.25);">
+        <h3 style="color:#3fb950;">단기 (이번 주)</h3>
+        <ul>
+          <li><code>rllm train gsm8k</code> — 내장 벤치마크 실행</li>
+          <li><code>MathAgent</code> + <code>MathEnv</code> 직접 작성</li>
+          <li>자신의 연구 태스크에 맞는 보상 함수 설계 스케치</li>
+        </ul>
+      </div>
+      <div class="next-card" style="border:1px solid rgba(88,166,255,.25);">
+        <h3 style="color:#58a6ff;">중기 (이번 달)</h3>
+        <ul>
+          <li>기존 에이전트 코드를 rLLM SDK로 연결</li>
+          <li>GRPO vs RLOO 알고리즘 비교 실험</li>
+          <li>Rejection Sampling 효과 측정</li>
+        </ul>
+      </div>
+      <div class="next-card" style="border:1px solid rgba(210,153,34,.25);">
+        <h3 style="color:#d29922;">장기</h3>
+        <ul>
+          <li>멀티에이전트 Solver-Judge 워크플로우 실험</li>
+          <li>자체 벤치마크 환경 구축</li>
+          <li>rLLM 커뮤니티 기여</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;">
+      <div class="qa-box">
+        <div style="font-size:36px;font-weight:900;color:rgba(88,166,255,.3);line-height:1;">Q&amp;A</div>
+        <div style="font-size:16px;color:#e6edf3;font-weight:600;margin-top:4px;">질문을 환영합니다</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card">
+          <div class="card-title">참고 링크</div>
+          <p style="font-size:13px;">
+            GitHub: <span style="color:#58a6ff;">github.com/rllm-org/rllm</span><br>
+            공식 문서: <span style="color:#58a6ff;">rllm-project.readthedocs.io</span><br>
+            부록 슬라이드: <span style="color:#8b949e;">Slides 42–46</span>
+          </p>
+        </div>
+        <div class="card green">
+          <div class="card-title">발표 자료 링크</div>
+          <p style="font-size:13px;">이 슬라이드 덱은 <code>decks/</code> 폴더에 HTML 형태로 저장되어 있습니다. 오프라인에서도 브라우저로 열람 가능.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(40)">← 이전</a>
+    <span class="nav-counter">41 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(42)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

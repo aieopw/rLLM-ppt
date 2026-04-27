@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM vs TRL vs OpenRLHF — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+table th:first-child { min-width:160px; }
+.chk-yes { color:#3fb950; font-weight:700; }
+.chk-no  { color:#f85149; }
+.chk-mid { color:#d29922; }
+.col-rllm { background:rgba(63,185,80,.04); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 6 · 타 프레임워크 비교</span>
+    <span class="slide-num">32 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>rLLM vs TRL vs OpenRLHF</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>항목</th>
+          <th class="col-rllm">rLLM</th>
+          <th>TRL (HuggingFace)</th>
+          <th>OpenRLHF</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>주요 초점</strong></td>
+          <td class="col-rllm chk-yes">멀티-턴 에이전트 RL</td>
+          <td>단일-턴 RLHF</td>
+          <td>RLHF / RLAIF</td>
+        </tr>
+        <tr>
+          <td><strong>에이전트 프레임워크 호환</strong></td>
+          <td class="col-rllm chk-yes">✅ 프레임워크 무관</td>
+          <td class="chk-no">❌ 없음</td>
+          <td class="chk-no">❌ 없음</td>
+        </tr>
+        <tr>
+          <td><strong>멀티-턴 에피소드</strong></td>
+          <td class="col-rllm chk-yes">✅ 기본 지원</td>
+          <td class="chk-mid">△ 제한적</td>
+          <td class="chk-mid">△ 제한적</td>
+        </tr>
+        <tr>
+          <td><strong>비동기 병렬 rollout</strong></td>
+          <td class="col-rllm chk-yes">✅ 수백 개 동시</td>
+          <td class="chk-mid">△ 제한적</td>
+          <td class="chk-mid">△ 제한적</td>
+        </tr>
+        <tr>
+          <td><strong>멀티에이전트 학습</strong></td>
+          <td class="col-rllm chk-yes">✅ Solver-Judge 공식 지원</td>
+          <td class="chk-no">❌ 미지원</td>
+          <td class="chk-no">❌ 미지원</td>
+        </tr>
+        <tr>
+          <td><strong>처리량</strong></td>
+          <td class="col-rllm chk-yes">verl 기반 (최고 수준)</td>
+          <td class="chk-mid">중간</td>
+          <td class="chk-mid">중간</td>
+        </tr>
+        <tr>
+          <td><strong>성숙도·문서</strong></td>
+          <td class="col-rllm chk-no">△ 초기 (v0.2)</td>
+          <td class="chk-yes">✅ 높음</td>
+          <td class="chk-mid">중간</td>
+        </tr>
+        <tr>
+          <td><strong>커뮤니티</strong></td>
+          <td class="col-rllm chk-mid">성장 중 (5.4K stars)</td>
+          <td class="chk-yes">크고 성숙</td>
+          <td class="chk-mid">중간</td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(31)">← 이전</a>
+    <span class="nav-counter">32 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(33)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

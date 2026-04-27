@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Stepwise Advantage — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 5 · 고급 기능</span>
+    <span class="slide-num">29 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>Stepwise Advantage — 멀티-턴 크레딧 할당</h2>
+
+    <div class="callout orange">
+      <p><strong>문제</strong>: 멀티-턴 에피소드에서 에피소드 전체에 하나의 보상을 부여하면, 중간 스텝들의 기여도를 알 수 없다.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;margin-top:8px;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <pre><code class="language-yaml">rllm:
+  stepwise_advantage:
+    enable: true
+    mode: "per_step"   # 또는 "broadcast"</code></pre>
+
+        <div class="diagram" style="font-size:12px;">
+<span class="or">per_step</span> 모드 (Monte Carlo 리턴)
+
+스텝 1: 검색 실행  →  <span class="hl">G_1 = r_1 + 0.2 × G_2</span>
+스텝 2: 결과 분석  →  <span class="hl">G_2 = r_2 + 0.2 × G_3</span>
+스텝 3: 최종 답변  →  <span class="hl">G_3 = r_3  (최종 보상 1.0)</span>
+
+각 스텝을 독립적인 학습 샘플로 취급
+스텝별 기여도를 수치로 추정 가능
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card green">
+          <div class="card-title">per_step 모드</div>
+          <p>각 스텝을 독립 학습 샘플로. Monte Carlo 리턴(G_t = r_t + γ·G_{t+1})으로 스텝별 보상 계산. 크레딧 할당 정확도 높음.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">broadcast 모드</div>
+          <p>마지막 스텝의 어드밴티지를 에피소드 내 모든 스텝에 동일하게 전파. 구현 단순, 수렴 안정적.</p>
+        </div>
+        <div class="card orange">
+          <div class="card-title">활용 사례</div>
+          <p>Terminal-Bench-RL: 수십 스텝의 터미널 명령어 실행 에이전트에 적용하여 각 명령어 단계별 크레딧 할당.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(28)">← 이전</a>
+    <span class="nav-counter">29 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(30)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

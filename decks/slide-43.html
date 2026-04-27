@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>부록 B: RL 알고리즘 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">부록 B · RL 알고리즘</span>
+    <span class="slide-num">43 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>부록 B. RL 알고리즘 상세 비교</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="card green">
+          <div class="card-title">GRPO (Group Relative Policy Optimization)</div>
+          <p style="font-size:12.5px;">DeepSeek-R1 사용. rLLM에서 가장 자주 사용.<br>
+          <strong>동작</strong>: n개 rollout 생성 → 그룹 평균 보상 계산 → 상대 어드밴티지<br>
+          <code>A_i = (r_i - μ) / σ</code><br>
+          <strong>장점</strong>: Critic 불필요, 메모리 ~50% 절감<br>
+          <strong>단점</strong>: 분산=0이면 학습 신호 없음 → Rejection Sampling으로 해결</p>
+        </div>
+        <div class="card">
+          <div class="card-title">PPO (Proximal Policy Optimization)</div>
+          <p style="font-size:12.5px;">전통적인 RLHF 알고리즘.<br>
+          <strong>동작</strong>: Critic으로 V(s) 추정 → GAE로 어드밴티지 → Clipped objective<br>
+          <code>A = r + γV(s') - V(s)</code><br>
+          <strong>장점</strong>: Critic으로 안정적인 어드밴티지 추정<br>
+          <strong>단점</strong>: Critic 네트워크 추가 메모리</p>
+        </div>
+        <div class="card">
+          <div class="card-title">RLOO (REINFORCE Leave-One-Out)</div>
+          <p style="font-size:12.5px;">n개 rollout 중 하나를 남기고 나머지 평균을 baseline으로:<br>
+          <code>A_i = r_i - mean(r_j for j ≠ i)</code><br>
+          Critic 불필요. 작은 배치에서도 안정적.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:10px;">알고리즘 선택 가이드</h3>
+        <table>
+          <thead><tr><th>상황</th><th>권장 알고리즘</th></tr></thead>
+          <tbody>
+            <tr><td>시작점, 간단한 실험</td><td><span class="badge green">GRPO</span></td></tr>
+            <tr><td>안정성이 최우선</td><td><span class="badge blue">PPO</span></td></tr>
+            <tr><td>작은 배치 크기</td><td><span class="badge orange">RLOO</span></td></tr>
+            <tr><td>멀티에이전트 (역할별 다름)</td><td><span class="badge green">GRPO</span> + <span class="badge orange">REINFORCE</span></td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:10px;">
+          <p><strong>결론</strong>: 대부분의 에이전트 RL 실험에서는 <strong>GRPO를 먼저 권장</strong>. GPU 메모리 절약 + 구현 단순. PPO는 Critic을 통해 더 안정적인 학습이 필요할 때.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(42)">← 이전</a>
+    <span class="nav-counter">43 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(44)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

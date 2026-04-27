@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>LangGraph 연동 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 3 · rLLM SDK</span>
+    <span class="slide-num">21 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>LangGraph 연동 — 한 줄 교체</h2>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;flex:1;">
+      <pre style="overflow:auto;"><code class="language-python">from rllm.sdk import get_chat_client_async
+from langchain_openai import ChatOpenAI
+from langgraph.graph import StateGraph, MessagesState, START, END
+from rllm import AgentTrainer
+
+# ── 기존 LangGraph 코드 (변경 없음) ─────────────────────────────────
+def build_rag_agent(llm):
+    def llm_node(state: MessagesState):
+        response = llm.invoke(state["messages"])
+        return {"messages": [response]}
+
+    graph = StateGraph(MessagesState)
+    graph.add_node("llm", llm_node)
+    graph.add_edge(START, "llm")
+    graph.add_edge("llm", END)
+    return graph.compile()
+
+# ── rLLM 연동 (이 부분만 추가) ──────────────────────────────────────
+async def agent_run_func(question: str, ground_truth: str, **kwargs) -> float:
+    # traced 클라이언트 생성 후 ChatOpenAI에 주입 (한 줄 교체)
+    traced = get_chat_client_async(
+        base_url="http://localhost:8000/v1", api_key="EMPTY"
+    )
+    llm = ChatOpenAI(model="your-model", async_client=traced)
+
+    agent = build_rag_agent(llm)          # 기존 코드 그대로
+    result = await agent.ainvoke(
+        {"messages": [{"role": "user", "content": question}]}
+    )
+    answer = result["messages"][-1].content
+    return 1.0 if ground_truth.lower() in answer.lower() else 0.0
+
+# ── 학습 시작 ────────────────────────────────────────────────────────
+trainer = AgentTrainer(
+    agent_run_func=agent_run_func,
+    train_dataset=hotpotqa_train,
+    config={"algorithm.adv_estimator": "grpo"},
+    backend="verl",
+)
+trainer.train()</code></pre>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="callout green">
+          <p><strong>핵심 변경</strong>: <code>ChatOpenAI(async_client=traced)</code> 한 줄.<br>
+          LangGraph 그래프 코드는 단 한 줄도 수정하지 않는다.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">흐름</div>
+          <p>① traced 클라이언트 생성<br>
+          ② LangGraph에 주입<br>
+          ③ 기존 에이전트 실행<br>
+          ④ 보상 계산 후 float 반환<br>
+          ⑤ AgentTrainer가 RL 학습</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(20)">← 이전</a>
+    <span class="nav-counter">21 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(22)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Rejection Sampling — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.rs-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.rs-box { border-radius:8px; padding:14px 16px; }
+.rs-bad  { background:rgba(248,81,73,.06); border:1.5px solid rgba(248,81,73,.25); }
+.rs-good { background:rgba(63,185,80,.06); border:1.5px solid rgba(63,185,80,.25); }
+.rs-bad  h3 { color:#f85149; font-size:14px; }
+.rs-good h3 { color:#3fb950; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 5 · 고급 기능</span>
+    <span class="slide-num">28 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>Rejection Sampling — 쓸모없는 데이터 제거</h2>
+
+    <div class="rs-grid">
+      <div class="rs-box rs-bad">
+        <h3>❌ solve_none 그룹</h3>
+        <p style="font-size:13px;color:#8b949e;">같은 프롬프트 n개 rollout이 <strong>전부 실패</strong> (reward=0)</p>
+        <div class="diagram" style="font-size:11px;margin-top:8px;padding:10px;">rollout_1: reward=0  →  A=-0.5
+rollout_2: reward=0  →  A=-0.5
+rollout_3: reward=0  →  A=-0.5
+rollout_4: reward=0  →  A=-0.5
+→ 학습이 단순 억제만 됨 (신호 약함)</div>
+      </div>
+      <div class="rs-box rs-bad">
+        <h3>❌ solve_all 그룹</h3>
+        <p style="font-size:13px;color:#8b949e;">같은 프롬프트 n개 rollout이 <strong>전부 성공</strong> (reward=1)</p>
+        <div class="diagram" style="font-size:11px;margin-top:8px;padding:10px;">rollout_1: reward=1  →  A= 0.0
+rollout_2: reward=1  →  A= 0.0
+rollout_3: reward=1  →  A= 0.0
+rollout_4: reward=1  →  A= 0.0
+→ GRPO 어드밴티지 = 0 (학습 신호 없음)</div>
+      </div>
+    </div>
+
+    <div style="margin-top:10px;">
+      <h3 style="margin-bottom:8px;">해결: Rejection Sampling</h3>
+      <pre><code class="language-python">config = {
+    "rllm.rejection_sample.enable": True,
+    "rllm.rejection_sample.multiplier": 2,  # 필요량의 2배 rollout 생성
+}</code></pre>
+    </div>
+
+    <div class="diagram" style="font-size:12px;margin-top:8px;">
+총 128개 프롬프트, rollout_n=4, multiplier=2
+
+<span class="or">1단계</span>: 256개 프롬프트 rollout 실행 (128 × 2)
+<span class="or">2단계</span>: solve_none 제거 (전부 실패) / solve_all 제거 (전부 성공)
+<span class="gr">3단계</span>: 남은 데이터에서 128 × 4 = 512개 선택 → 의미 있는 데이터만 학습에 사용
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(27)">← 이전</a>
+    <span class="nav-counter">28 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(29)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

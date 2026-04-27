@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>부록 C: verl HybridFlow 심층 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">부록 C · verl HybridFlow</span>
+    <span class="slide-num">44 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>부록 C. verl HybridFlow 아키텍처 심층 분석</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>문제 정의</h3>
+        <div class="diagram" style="font-size:11.5px;">
+생성(Rollout) 최적 구성:
+  - 많은 배치를 동시에 처리
+  - TP 작게, DP 크게
+  - vLLM 추론 최적화 엔진
+
+학습(Training) 최적 구성:
+  - 대규모 모델 파라미터 분산
+  - TP + PP 크게 (Megatron-LM)
+  - 역전파를 위한 activation 저장
+
+기존 해결책의 한계:
+  분리 배포 → 파라미터 전송 네트워크 병목
+  통합 배포 → 한 단계만 최적화 가능
+        </div>
+
+        <h3>HybridFlow 해결책</h3>
+        <div class="diagram" style="font-size:11.5px;">
+Single-Controller 패러다임
+
+RLTrainer (CPU 프로세스)
+├── 생성: vLLM (DP=16, TP=2)
+│
+├── resharding <span class="gr">비용 ≈ 0</span>
+│   실제 데이터 복사 없음
+│   파라미터 샤드를 재해석
+│
+└── 학습: Megatron (DP=4, TP=4, PP=2)
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>성능 비교</h3>
+        <table>
+          <thead><tr><th>비교 대상</th><th>verl 처리량 향상</th></tr></thead>
+          <tbody>
+            <tr><td>TRL</td><td><span class="highlight">5~10배</span></td></tr>
+            <tr><td>OpenRLHF</td><td><span class="highlight">2~5배</span></td></tr>
+            <tr><td>DeepSpeed+ZeRO</td><td><span class="highlight">3~8배</span></td></tr>
+          </tbody>
+        </table>
+
+        <div class="card green">
+          <div class="card-title">3D 병렬화</div>
+          <p>DP (Data Parallel): 배치 분산<br>
+          TP (Tensor Parallel): 행렬 연산 분할<br>
+          PP (Pipeline Parallel): 레이어 분할<br>
+          EP (Expert Parallel): MoE 전문가 분산</p>
+        </div>
+
+        <div class="callout">
+          <p>ASPLOS 2025 게재. 컴퓨터 아키텍처 분야 최고 학회.<br>
+          논문: "HybridFlow: A Flexible and Efficient RLHF Framework"</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(43)">← 이전</a>
+    <span class="nav-counter">44 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(45)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

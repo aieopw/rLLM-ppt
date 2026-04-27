@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BaseAgent 핵심 설계 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.compare { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; }
+.compare-box { background:#161b22; border-radius:10px; padding:14px 18px; border:1px solid #30363d; }
+.compare-box h3 { font-size:14px; margin-bottom:10px; }
+.compare-box.bad  { border-color:rgba(248,81,73,.3); }
+.compare-box.good { border-color:rgba(63,185,80,.3); }
+.compare-box.bad  h3 { color:#f85149; }
+.compare-box.good h3 { color:#3fb950; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · BaseAgent</span>
+    <span class="slide-num">12 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>핵심 설계: 에이전트는 LLM을 직접 호출하지 않는다</h2>
+    <p class="muted">이 분리 덕분에 수백 개의 에이전트를 동시에 비동기로 실행할 수 있다.</p>
+
+    <div class="compare">
+      <div class="compare-box bad">
+        <h3>❌ 일반적인 에이전트 코드</h3>
+        <pre><code class="language-python"># 에이전트가 LLM을 직접 호출
+response = openai.chat(
+    messages=self.messages
+)
+# 순차 실행만 가능
+# 병렬화 어려움</code></pre>
+      </div>
+      <div class="compare-box good">
+        <h3>✅ rLLM 에이전트</h3>
+        <pre><code class="language-python"># 메시지 준비만 함
+@property
+def chat_completions(self):
+    return self.messages
+
+# AgentExecutionEngine이:
+# 1. messages 읽기
+# 2. LLM 비동기 호출
+# 3. response 반환
+# → 수백 개 동시 처리 가능!</code></pre>
+      </div>
+    </div>
+
+    <div class="diagram" style="font-size:12px;">
+<span class="gr">AgentExecutionEngine</span>
+  ├── Semaphore(256)  →  동시 실행 에이전트 수 제한
+  ├── asyncio         →  에이전트마다 비동기 LLM 호출
+  └── as_completed    →  빠른 trajectory부터 즉시 처리 (느린 것 기다리지 않음)
+
+<span class="or">에이전트 (메시지 준비)</span>        <span class="hl">LLM 백엔드 (실제 호출)</span>
+update_from_env()     ──►    messages        ──►  await llm(messages)
+update_from_model()   ◄──    response        ◄──  LLM 응답
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(11)">← 이전</a>
+    <span class="nav-counter">12 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(13)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

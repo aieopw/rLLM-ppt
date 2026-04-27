@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>백엔드 선택 가이드 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tree { font-family:var(--font-mono); font-size:13.5px; line-height:2;
+  background:#161b22; border:1px solid #30363d; border-radius:8px; padding:16px 22px; }
+.tree .q  { color:#e6edf3; font-weight:600; }
+.tree .a  { color:#3fb950; }
+.tree .warn { color:#f85149; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 4 · 학습 백엔드</span>
+    <span class="slide-num">26 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>백엔드 선택 가이드</h2>
+
+    <div class="tree">
+<span class="q">내 상황은?</span>
+│
+├── 단일 GPU / 소규모 실험         → <span class="a">verl + FSDP (1~4 GPU)</span>
+│
+├── 7B~70B 모델 RL 학습           → <span class="a">verl + FSDP (4~32 GPU)</span>
+│
+├── 70B 이상 대규모 학습           → <span class="a">verl + Megatron-LM (32GPU+)</span>
+│
+├── VLM(Vision-Language) 학습     → <span class="a">verl (공식 지원, Qwen-2.5-VL 등)</span>
+│
+└── CPU / GPU 없음                → <span class="warn">engine_name="openai" (외부 API)</span>
+                                     <span class="warn">학습은 불가, trajectory 수집만 가능</span>
+    </div>
+
+    <div class="cards cols-2" style="margin-top:8px;">
+      <div class="card orange">
+        <div class="card-title">⚠️ tinker는 deprecated</div>
+        <p><code>backend="tinker"</code>는 현재 deprecated. 신규 프로젝트는 항상 <code>backend="verl"</code>을 사용할 것.</p>
+      </div>
+      <div class="card green">
+        <div class="card-title">메모리 최적화 옵션 (verl)</div>
+        <p><code>gradient_checkpointing: true</code> — 메모리 절약<br>
+        <code>offload_policy: true</code> — CPU 오프로딩<br>
+        <code>lora_rank: 16</code> — LoRA (파라미터 효율)</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(25)">← 이전</a>
+    <span class="nav-counter">26 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(27)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

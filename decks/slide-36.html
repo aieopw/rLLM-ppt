@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>경로 A: BaseAgent/BaseEnv — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 7 · 실습 가이드</span>
+    <span class="slide-num">36 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>경로 A: 커스텀 태스크 — BaseAgent / BaseEnv</h2>
+    <p class="muted">RL 연구자에게 권장. 에이전트와 환경을 완전히 제어할 수 있다.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div>
+        <h3 style="margin-bottom:6px;">단계 1: 환경 구현</h3>
+        <pre style="height:calc(50% - 30px);overflow:auto;"><code class="language-python">from rllm import BaseEnv
+from rllm.data import Action
+
+class MyEnv(BaseEnv):
+    @staticmethod
+    def from_dict(env_args):
+        return MyEnv(
+            question=env_args["question"],
+            answer=env_args["answer"],
+        )
+    def reset(self):
+        self.attempts = 0
+        return self.question, {}
+    def step(self, action: Action):
+        self.attempts += 1
+        reward = 1.0 if self.answer in action.value else 0.0
+        done = reward > 0 or self.attempts >= 3
+        return "", reward, done, False, {}</code></pre>
+
+        <h3 style="margin:6px 0;">단계 2: 에이전트 구현</h3>
+        <pre style="height:calc(50% - 36px);overflow:auto;"><code class="language-python">from rllm import BaseAgent
+
+class MyAgent(BaseAgent):
+    def reset(self):
+        self.messages = []
+    def update_from_env(self, obs, reward, done, info):
+        if not self.messages:
+            self.messages.append(
+                {"role":"system","content":"Answer concisely."})
+        self.messages.append({"role":"user","content":obs})
+    def update_from_model(self, response) -> Action:
+        self.messages.append(
+            {"role":"assistant","content":response.text})
+        return Action(value=response.text)
+    @property
+    def chat_completions(self):
+        return self.messages</code></pre>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <h3>단계 3: 학습 시작</h3>
+        <pre style="overflow:auto;"><code class="language-python">from datasets import load_dataset
+from rllm import AgentTrainer
+
+dataset = load_dataset("gsm8k", "main")
+train_ds = [{"question": d["question"],
+             "answer":   d["answer"]}
+            for d in dataset["train"]]
+
+trainer = AgentTrainer(
+    agent_class=MyAgent,
+    env_class=MyEnv,
+    train_dataset=train_ds,
+    config={
+        "model.path": "Qwen/Qwen2.5-7B-Instruct",
+        "data.train_batch_size": 64,
+        "actor_rollout_ref.rollout.n": 4,
+        "algorithm.adv_estimator": "grpo",
+        "rllm.agent.max_steps": 3,
+        "trainer.total_epochs": 3,
+    },
+    backend="verl",
+)
+trainer.train()</code></pre>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(35)">← 이전</a>
+    <span class="nav-counter">36 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(37)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

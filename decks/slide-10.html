@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>컴포넌트 개요 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.comp-flow { display:flex; flex-direction:column; gap:8px; flex:1; }
+.comp-row { display:grid; grid-template-columns:1fr 20px 1fr; gap:8px; align-items:center; }
+.comp-card { background:#161b22; border:1px solid #30363d; border-radius:10px;
+  padding:14px 18px; display:flex; gap:14px; align-items:flex-start; }
+.comp-icon { font-size:24px; line-height:1; }
+.comp-info h3 { font-size:15px; margin-bottom:4px; }
+.comp-info p { font-size:13px; color:#8b949e; line-height:1.5; margin:0; }
+.comp-info code { font-size:12px; }
+.flow-arrow { text-align:center; color:#30363d; font-size:20px; }
+.comp-card.user { border-color:rgba(88,166,255,.3); }
+.comp-card.engine { border-color:rgba(63,185,80,.3); }
+.comp-card.trainer { border-color:rgba(210,153,34,.3); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · 컴포넌트</span>
+    <span class="slide-num">10 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>핵심 컴포넌트 4개 — 데이터 흐름 순서</h2>
+
+    <div class="comp-flow">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="comp-card user">
+          <div class="comp-icon">🤖</div>
+          <div class="comp-info">
+            <h3 style="color:#58a6ff;">BaseAgent</h3>
+            <p><strong>정책(Policy)</strong> 정의. LLM에 보낼 메시지를 구성하고, 응답을 <code>Action</code>으로 변환한다.</p>
+            <p style="margin-top:6px;">사용자가 구현 — 도메인 로직 포함</p>
+          </div>
+        </div>
+        <div class="comp-card user">
+          <div class="comp-icon">🌍</div>
+          <div class="comp-info">
+            <h3 style="color:#58a6ff;">BaseEnv</h3>
+            <p><strong>환경(Environment)</strong> & 보상 함수. Gymnasium 동일 인터페이스: <code>reset()</code>, <code>step()</code></p>
+            <p style="margin-top:6px;">사용자가 구현 — 태스크 & 보상 정의</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-arrow">↓ 두 컴포넌트를 자동으로 오케스트레이션 ↓</div>
+
+      <div class="comp-card engine">
+        <div class="comp-icon">⚡</div>
+        <div class="comp-info">
+          <h3 style="color:#3fb950;">AgentExecutionEngine</h3>
+          <p>에이전트-환경 상호작용을 실행하는 비동기 병렬 엔진. 수백 개의 에피소드를 동시에 처리하여 <strong>Trajectory</strong>를 수집한다. LLM 백엔드를 추상화 (<code>"openai"</code> | <code>"verl"</code>).</p>
+        </div>
+      </div>
+
+      <div class="flow-arrow">↓ 수집된 trajectory로 RL 업데이트 ↓</div>
+
+      <div class="comp-card trainer">
+        <div class="comp-icon">🏋️</div>
+        <div class="comp-info">
+          <h3 style="color:#d29922;">AgentTrainer</h3>
+          <p>RL 학습 루프 오케스트레이터. 8단계 <code>fit_agent()</code> 루프를 자동 실행: trajectory 수집 → 어드밴티지 계산 → 모델 업데이트. 사용자는 설정만 제공한다.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(9)">← 이전</a>
+    <span class="nav-counter">10 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(11)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

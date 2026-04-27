@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>MathEnv 구현 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · BaseEnv</span>
+    <span class="slide-num">15 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>실전 예시: MathEnv + 보상 함수</h2>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;flex:1;">
+      <pre style="overflow:auto;"><code class="language-python">from rllm.reward import math_reward_fn  # rLLM 내장 수학 보상 함수
+
+class MathEnv(BaseEnv):
+    def __init__(self, question: str, answer: str, max_attempts: int = 3):
+        self.question = question
+        self.answer = answer
+        self.max_attempts = max_attempts
+        self.attempts = 0
+
+    @staticmethod
+    def from_dict(env_args: dict) -> "MathEnv":
+        return MathEnv(
+            question=env_args["question"],
+            answer=env_args["answer"],
+            max_attempts=env_args.get("max_attempts", 3),
+        )
+
+    def reset(self):
+        self.attempts = 0
+        return self.question, {"max_attempts": self.max_attempts}
+
+    def step(self, action: Action):
+        self.attempts += 1
+        reward = math_reward_fn(action.value, self.answer)
+        #   정답: 1.0   오답: 0.0
+        terminated = reward > 0.0 or self.attempts >= self.max_attempts
+
+        # 자기수정(self-correction) 피드백
+        feedback = "" if terminated else "Your answer is incorrect. Please try again."
+
+        return feedback, reward, terminated, False, {"attempts": self.attempts}</code></pre>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card green">
+          <div class="card-title">보상 함수 유형별 예시</div>
+          <p><strong>수학</strong>: 정답 여부 (0/1)<br>
+          <strong>코드</strong>: 테스트 통과 수<br>
+          <strong>도구 사용</strong>: 실행 결과 정확도<br>
+          <strong>멀티에이전트</strong>: Judge 에이전트 평가</p>
+        </div>
+        <div class="card">
+          <div class="card-title">자기수정 (Self-Correction)</div>
+          <p>오답 시 feedback을 다음 observation으로 전달 → 에이전트가 재시도. <code>max_attempts</code>로 시도 횟수 제한.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(14)">← 이전</a>
+    <span class="nav-counter">15 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(16)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

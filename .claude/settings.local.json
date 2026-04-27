@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:rllm-project.readthedocs.io)",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:rllm-project.com)",
+      "WebFetch(domain:openai.github.io)",
+      "WebFetch(domain:google.github.io)",
+      "WebFetch(domain:docs.langchain.com)",
+      "WebFetch(domain:adk.dev)",
+      "WebFetch(domain:developers.openai.com)",
+      "WebFetch(domain:verl.readthedocs.io)",
+      "WebFetch(domain:docs.rllm-project.com)"
+    ]
+  }
+}

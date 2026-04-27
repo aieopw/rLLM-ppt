@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>AgentTrainer fit_agent — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.steps-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1; }
+.step-item { display:flex; gap:10px; align-items:flex-start; background:#161b22;
+  border:1px solid #30363d; border-radius:8px; padding:10px 14px; }
+.step-num { min-width:26px; height:26px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; font-size:12px; font-weight:700;
+  flex-shrink:0; margin-top:1px; }
+.step-content h4 { font-size:13px; font-weight:700; margin-bottom:3px; }
+.step-content p  { font-size:12px; color:#8b949e; margin:0; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · AgentTrainer</span>
+    <span class="slide-num">17 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>AgentTrainer — fit_agent() 학습 루프 8단계</h2>
+    <p class="muted">사용자는 설정만 제공. 아래 8단계를 <code>AgentTrainer</code>가 자동 실행한다.</p>
+
+    <div class="steps-grid">
+      <div class="step-item">
+        <div class="step-num" style="background:#58a6ff;color:#000;">1</div>
+        <div class="step-content">
+          <h4>배치 준비</h4>
+          <p><code>batch.repeat(n=4)</code> — 프롬프트당 4개 rollout (GRPO)</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#58a6ff;color:#000;">2</div>
+        <div class="step-content">
+          <h4>환경·에이전트 초기화</h4>
+          <p><code>MathEnv.from_dict()</code> / <code>MathAgent()</code> 생성</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#3fb950;color:#000;">3</div>
+        <div class="step-content">
+          <h4>Trajectory 수집</h4>
+          <p>AgentExecutionEngine — 256개 에피소드 비동기 병렬 실행 → DataProto 변환</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#3fb950;color:#000;">4</div>
+        <div class="step-content">
+          <h4>보상 계산</h4>
+          <p>각 trajectory의 최종 reward 확정 (env.step() 반환값)</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#d29922;color:#000;">5</div>
+        <div class="step-content">
+          <h4>Rejection Sampling (선택)</h4>
+          <p>solve_none (전부 실패) / solve_all (전부 성공) 그룹 제거</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#d29922;color:#000;">6</div>
+        <div class="step-content">
+          <h4>어드밴티지 계산</h4>
+          <p>GRPO / PPO / RLOO 중 선택한 알고리즘으로 advantage 추정</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#bc8cff;color:#000;">7</div>
+        <div class="step-content">
+          <h4>모델 업데이트</h4>
+          <p><code>actor_rollout_wg.update_actor(batch)</code> — verl 백엔드로 gradient 업데이트</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num" style="background:#bc8cff;color:#000;">8</div>
+        <div class="step-content">
+          <h4>검증·로깅</h4>
+          <p><code>_validate_agent()</code> — test_freq 스텝마다. wandb로 메트릭 기록</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(16)">← 이전</a>
+    <span class="nav-counter">17 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(18)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

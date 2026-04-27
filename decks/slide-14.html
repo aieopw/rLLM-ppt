@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>BaseEnv 인터페이스 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 2 · BaseEnv</span>
+    <span class="slide-num">14 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>BaseEnv — Gymnasium 동일 인터페이스</h2>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;flex:1;">
+      <pre style="overflow:auto;"><code class="language-python">from rllm import BaseEnv
+from rllm.data import Action
+
+class MyEnv(BaseEnv):
+
+    @staticmethod
+    def from_dict(env_args: dict) -> "MyEnv":
+        """AgentExecutionEngine이 환경을 초기화할 때 사용하는
+        팩토리 메서드. 수백 개 병렬 초기화 시 호출됨."""
+        return MyEnv(
+            question=env_args["question"],
+            answer=env_args["answer"],
+        )
+
+    def reset(self) -> tuple:
+        """에피소드 초기화.
+        Returns: (초기 관찰값, 메타데이터)"""
+        return self.question, {"task_id": self.task_id}
+
+    def step(self, action: Action) -> tuple:
+        """에이전트 행동 평가. 보상 함수의 핵심 구현 위치.
+        Returns: (다음 관찰값, 보상, terminated, truncated, info)"""
+        reward = self._evaluate(action.value)
+        done = reward > 0 or self.attempts >= self.max_attempts
+        return "", reward, done, False, {}</code></pre>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card green">
+          <div class="card-title">Gymnasium과 완전 동일</div>
+          <p><code>obs, info = env.reset()</code><br>
+          <code>obs, r, term, trunc, info = env.step(a)</code><br>
+          RL 연구자에게 완전히 익숙한 인터페이스.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">from_dict() 역할</div>
+          <p>데이터셋의 각 레코드를 환경으로 변환하는 팩토리.<br>
+          병렬 실행 시 각 에피소드마다 독립적인 환경 인스턴스 생성.</p>
+        </div>
+        <div class="card orange">
+          <div class="card-title">보상 함수 설계 원칙</div>
+          <p><code>step()</code> 안에 구현.<br>
+          에이전트 코드와 <strong>완전히 분리</strong>.<br>
+          같은 에이전트를 다른 보상 체계로 재사용 가능.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(13)">← 이전</a>
+    <span class="nav-counter">14 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(15)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

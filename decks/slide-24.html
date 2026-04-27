@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>verl HybridFlow — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 4 · verl</span>
+    <span class="slide-num">24 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>verl — 3D-HybridEngine으로 문제 해결</h2>
+    <p class="muted">ByteDance Seed 팀 개발. <strong>HybridFlow</strong> (ASPLOS 2025). rLLM의 주 GPU 학습 백엔드.</p>
+
+    <div class="diagram" style="flex:1;font-size:12.5px;">
+<span class="hl">Single-Controller 패러다임</span>: 단일 RLTrainer 프로세스가 전체 계산 그래프를 관리
+
+RLTrainer (CPU 프로세스)
+│
+├── <span class="or">생성 단계</span>: vLLM 엔진 기동
+│     구성: DP=16, TP=2, PP=1
+│     각 GPU에 최적 추론 구성 할당
+│
+├── <span class="gr">파라미터 전환: resharding</span> (비용 ≈ 0)
+│     실제 GPU 간 데이터 복사 없음
+│     각 GPU가 이미 가진 파라미터 샤드를 재해석하여 사용
+│     메모리 중복 제거 알고리즘 → 통신 비용 최소화
+│
+└── <span class="hl">학습 단계</span>: Megatron-LM 기동
+      구성: DP=4, TP=4, PP=2
+      각 GPU에 최적 학습 구성 할당
+      역전파 + 파라미터 업데이트
+
+<span class="gr">성능 비교</span>
+  TRL 대비:       5~10배 처리량 향상
+  OpenRLHF 대비: 2~5배 처리량 향상
+  최대 지원:      671B 파라미터 모델
+    </div>
+
+    <div class="cards cols-3" style="margin-top:4px;">
+      <div class="card green">
+        <div class="card-title">성능 비결</div>
+        <p>resharding 시 GPU 간 데이터를 실제로 복사하지 않음 → 전환 오버헤드 거의 제거</p>
+      </div>
+      <div class="card">
+        <div class="card-title">vLLM 통합</div>
+        <p>생성 단계에서 vLLM의 PagedAttention, continuous batching 활용</p>
+      </div>
+      <div class="card">
+        <div class="card-title">ASPLOS 2025</div>
+        <p>컴퓨터 아키텍처 분야 최고 학회에 게재된 HybridFlow 논문 기반</p>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(23)">← 이전</a>
+    <span class="nav-counter">24 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(25)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM — 타이틀</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.title-wrap { display:flex; flex-direction:column; justify-content:center; height:100%; gap:20px; }
+.rllm-logo { font-size:80px; font-weight:900; letter-spacing:-.02em; line-height:1;
+  background: linear-gradient(135deg,#58a6ff,#3fb950); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.tagline { font-size:24px; color:#8b949e; font-weight:400; }
+.meta-row { display:flex; gap:32px; margin-top:8px; }
+.meta-item { display:flex; flex-direction:column; gap:4px; }
+.meta-label { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#58a6ff; font-weight:700; }
+.meta-val { font-size:14px; color:#8b949e; }
+.version-badge { display:inline-block; background:rgba(63,185,80,.15); color:#3fb950;
+  border:1px solid rgba(63,185,80,.3); border-radius:20px; font-size:12px;
+  font-weight:700; padding:3px 12px; margin-top:4px; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+<div class="slide title-slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">rLLM 교육자료</span>
+    <span class="slide-num">1 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <div class="title-wrap">
+      <div class="rllm-logo">rLLM</div>
+      <div style="font-size:36px;font-weight:700;color:#e6edf3;line-height:1.2;">
+        LLM 에이전트를 위한<br>강화학습 프레임워크
+      </div>
+      <div class="tagline">"Democratizing Reinforcement Learning for LLMs"</div>
+      <div class="meta-row">
+        <div class="meta-item">
+          <span class="meta-label">대상</span>
+          <span class="meta-val">강화학습 연구자 / 기본 LLM 지식 보유자</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">소요 시간</span>
+          <span class="meta-val">60 ~ 90분</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">버전</span>
+          <span class="meta-val"><span class="version-badge">v0.2</span></span>
+        </div>
+      </div>
+      <div style="margin-top:4px;">
+        <span style="font-size:13px;color:#8b949e;">GitHub: </span>
+        <span style="font-size:13px;color:#58a6ff;">github.com/rllm-org/rllm</span>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn disabled">← 이전</a>
+    <span class="nav-counter">1 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(2)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

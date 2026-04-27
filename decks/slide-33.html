@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM 핵심 장점 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.adv-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; flex:1; }
+.adv-card { background:#161b22; border-radius:10px; padding:18px 20px;
+  display:flex; flex-direction:column; gap:10px; }
+.adv-num { font-size:36px; font-weight:900; line-height:1; }
+.adv-title { font-size:16px; font-weight:700; }
+.adv-card:nth-child(1) .adv-num { color:rgba(88,166,255,.4); }
+.adv-card:nth-child(2) .adv-num { color:rgba(63,185,80,.4); }
+.adv-card:nth-child(3) .adv-num { color:rgba(210,153,34,.4); }
+.adv-card:nth-child(4) .adv-num { color:rgba(188,140,255,.4); }
+.adv-card:nth-child(1) { border:1px solid rgba(88,166,255,.25); }
+.adv-card:nth-child(2) { border:1px solid rgba(63,185,80,.25); }
+.adv-card:nth-child(3) { border:1px solid rgba(210,153,34,.25); }
+.adv-card:nth-child(4) { border:1px solid rgba(188,140,255,.25); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 6 · 타 프레임워크 비교</span>
+    <span class="slide-num">33 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>rLLM 핵심 장점 4가지</h2>
+
+    <div class="adv-grid">
+      <div class="adv-card">
+        <div class="adv-num">01</div>
+        <div class="adv-title" style="color:#58a6ff;">프레임워크 무관</div>
+        <p style="font-size:13.5px;">LangGraph, SmolAgent, OpenAI Agents SDK 등 기존 에이전트 코드를 버리지 않아도 된다.<br>
+        <code style="font-size:12px;">LLM 클라이언트 한 줄 교체</code> → rLLM RL 학습 연결.</p>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-num">02</div>
+        <div class="adv-title" style="color:#3fb950;">비동기 병렬화</div>
+        <p style="font-size:13.5px;">수백 개의 에피소드를 동시에 실행하여 샘플 효율 극대화.</p>
+        <div class="diagram" style="font-size:11px;padding:8px 12px;">기존: 에피소드 1 → 2 → ... → 256 (순차)
+rLLM: 에피소드 1 ┐
+      에피소드 2 ├─ 동시 실행
+      ...        │
+      에피소드 256┘</div>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-num">03</div>
+        <div class="adv-title" style="color:#d29922;">멀티에이전트 RL</div>
+        <p style="font-size:13.5px;">Solver-Judge 워크플로우: 보상 함수 자체를 Judge LLM이 학습. 사람이 보상 함수를 설계하지 않아도 됨.<br>TRL, OpenRLHF에는 없는 기능.</p>
+      </div>
+
+      <div class="adv-card">
+        <div class="adv-num">04</div>
+        <div class="adv-title" style="color:#bc8cff;">확장성</div>
+        <p style="font-size:13.5px;">동일한 코드로:</p>
+        <div class="diagram" style="font-size:11px;padding:8px 12px;">실험 단계        →  프로덕션 단계
+verl + FSDP        verl + Megatron-LM
+4 GPU              100+ GPU
+7B 모델            671B MoE 모델</div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(32)">← 이전</a>
+    <span class="nav-counter">33 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(34)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

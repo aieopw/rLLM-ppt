@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>프레임워크 분류 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.layer { border-radius:10px; padding:14px 18px; }
+.layer-exec  { background:rgba(88,166,255,.06); border:1.5px solid rgba(88,166,255,.25); }
+.layer-train { background:rgba(63,185,80,.06);  border:1.5px solid rgba(63,185,80,.25); }
+.layer h3 { font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+.layer-exec  h3 { color:#58a6ff; }
+.layer-train h3 { color:#3fb950; }
+.fw-chips { display:flex; gap:8px; flex-wrap:wrap; }
+.fw-chip { background:#161b22; border:1px solid #30363d; border-radius:6px;
+  padding:6px 14px; font-size:13px; color:#e6edf3; font-weight:600; }
+.fw-chip.rllm { border-color:#3fb950; color:#3fb950; background:rgba(63,185,80,.08); }
+.arrow-mid { text-align:center; font-size:16px; color:#30363d; line-height:1.8; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 6 · 타 프레임워크 비교</span>
+    <span class="slide-num">31 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>LLM 프레임워크 생태계 분류</h2>
+    <p class="muted">rLLM은 학습 프레임워크이면서 에이전트 실행 프레임워크와의 <strong>브릿지</strong> 역할도 한다.</p>
+
+    <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+      <div class="layer layer-exec">
+        <h3>에이전트 실행 프레임워크 (Agent Runtime)</h3>
+        <div class="fw-chips">
+          <div class="fw-chip">LangGraph</div>
+          <div class="fw-chip">SmolAgent</div>
+          <div class="fw-chip">OpenAI Agents SDK</div>
+          <div class="fw-chip">Google ADK</div>
+          <div class="fw-chip">Strands</div>
+        </div>
+        <p style="font-size:12px;color:#8b949e;margin-top:8px;">에이전트 실행 로직, 도구 호출, 멀티에이전트 오케스트레이션</p>
+      </div>
+
+      <div class="arrow-mid">↓ 에이전트 실행 결과 (trajectory) ↓<br><span style="font-size:12px;color:#58a6ff;">rLLM SDK: LLM 클라이언트 한 줄 교체로 연결</span></div>
+
+      <div class="layer layer-train">
+        <h3>LLM 학습 프레임워크 (Training Backend)</h3>
+        <div class="fw-chips">
+          <div class="fw-chip rllm">rLLM ← 오늘의 주제</div>
+          <div class="fw-chip">TRL (HuggingFace)</div>
+          <div class="fw-chip">OpenRLHF</div>
+        </div>
+        <p style="font-size:12px;color:#8b949e;margin-top:8px;">RL 알고리즘, trajectory 수집, 분산 학습, 모델 파라미터 업데이트</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:6px;">
+      <p><strong>핵심</strong>: rLLM은 어떤 에이전트 실행 프레임워크와도 조합 가능. 실행은 LangGraph 등, 학습은 rLLM이 담당.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(30)">← 이전</a>
+    <span class="nav-counter">31 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(32)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

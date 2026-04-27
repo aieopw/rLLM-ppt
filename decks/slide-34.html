@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM 한계 + 선택 가이드 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.tree { font-family:var(--font-mono); font-size:13px; line-height:2;
+  background:#161b22; border:1px solid #30363d; border-radius:8px; padding:14px 18px; }
+.tree .q  { color:#e6edf3; font-weight:600; }
+.tree .ar { color:#3fb950; }
+.tree .at { color:#58a6ff; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 6 · 타 프레임워크 비교</span>
+    <span class="slide-num">34 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;">
+      <div>
+        <h3 style="margin-bottom:10px;color:#f85149;">rLLM의 한계 (솔직한 평가)</h3>
+        <table>
+          <thead><tr><th>한계</th><th>설명</th></tr></thead>
+          <tbody>
+            <tr><td><strong>초기 단계</strong></td><td>v0.2. API 변경 가능성, 일부 기능 문서화 미흡</td></tr>
+            <tr><td><strong>verl 의존성</strong></td><td>tinker deprecated 후 GPU 없이는 본격 학습 어려움</td></tr>
+            <tr><td><strong>보상 함수</strong></td><td>태스크마다 직접 설계 필요. 자동화 도구 없음</td></tr>
+            <tr><td><strong>커뮤니티</strong></td><td>TRL 대비 예제, 튜토리얼, 디버깅 레퍼런스 부족</td></tr>
+            <tr><td><strong>복잡한 설정</strong></td><td>verl YAML 설정이 방대 → 초기 진입 장벽</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <h3 style="margin-bottom:10px;">언제 무엇을 선택할까?</h3>
+        <div class="tree">
+<span class="q">내 상황은?</span>
+│
+├── 단순 RLHF (선호도 데이터 → 보상 모델)
+│   → <span class="at">TRL</span> (성숙하고 문서 풍부)
+│
+├── 멀티-턴 에이전트 RL (도구 사용, 자기수정)
+│   → <span class="ar">rLLM</span>
+│
+├── 기존 LangGraph / SmolAgent 에이전트를 RL로
+│   → <span class="ar">rLLM SDK</span>
+│
+├── Solver-Judge 멀티에이전트 최적화
+│   → <span class="ar">rLLM</span> (유일하게 공식 지원)
+│
+└── 대규모 GPU 분산 학습 (70B+)
+    → <span class="ar">rLLM + verl + Megatron-LM</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(33)">← 이전</a>
+    <span class="nav-counter">34 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(35)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>핵심 성과 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.perf-cards { display:grid; grid-template-columns:1fr 1fr; gap:20px; flex:1; }
+.perf-card { background:#161b22; border-radius:12px; padding:24px 28px;
+  display:flex; flex-direction:column; gap:12px; border:1px solid #30363d; }
+.perf-card .vs { display:flex; align-items:center; gap:16px; margin:8px 0; }
+.model-box { background:#0d1117; border-radius:8px; padding:10px 16px; text-align:center; flex:1; }
+.model-size { font-size:36px; font-weight:900; line-height:1; }
+.model-size.small { color:#3fb950; }
+.model-size.big   { color:#f85149; }
+.model-label { font-size:12px; color:#8b949e; margin-top:4px; }
+.vs-arrow { font-size:28px; color:#58a6ff; font-weight:700; }
+.result-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(63,185,80,.12);
+  color:#3fb950; border:1px solid rgba(63,185,80,.3); border-radius:20px;
+  font-size:14px; font-weight:700; padding:5px 14px; }
+.task-label { font-size:13px; color:#8b949e; }
+.perf-card h3 { font-size:16px; color:#58a6ff; margin-bottom:0; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 0 · 오프닝</span>
+    <span class="slide-num">5 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>실제로 무엇을 달성했는가?</h2>
+    <p class="muted">모델 크기가 아니라 <strong style="color:#e6edf3;">학습 방법(RL)</strong>이 성능을 결정할 수 있다는 증거.</p>
+
+    <div class="perf-cards">
+      <div class="perf-card">
+        <h3>수학 추론 태스크</h3>
+        <div class="vs">
+          <div class="model-box">
+            <div class="model-size small">1.5B</div>
+            <div class="model-label">소형 모델<br>+ rLLM RL 학습</div>
+          </div>
+          <div class="vs-arrow">≻</div>
+          <div class="model-box">
+            <div class="model-size big">O1</div>
+            <div class="model-label">OpenAI O1-Preview<br>(추정 수백B 규모)</div>
+          </div>
+        </div>
+        <div class="result-badge">✓ O1-Preview 능가</div>
+        <div class="task-label">MATH / AIME 벤치마크 기준</div>
+      </div>
+
+      <div class="perf-card">
+        <h3>금융 태스크</h3>
+        <div class="vs">
+          <div class="model-box">
+            <div class="model-size small">4B</div>
+            <div class="model-label">소형 모델<br>+ rLLM RL 학습</div>
+          </div>
+          <div class="vs-arrow">≻</div>
+          <div class="model-box">
+            <div class="model-size big">235B</div>
+            <div class="model-label">대형 모델<br>(파라미터 58배)</div>
+          </div>
+        </div>
+        <div class="result-badge">✓ 235B 모델 능가</div>
+        <div class="task-label">금융 도메인 에이전트 태스크 기준</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:4px;">
+      <p><strong>핵심 메시지</strong>: rLLM은 RL 연구자가 LLM을 실험 대상으로 다룰 수 있도록 인프라 장벽을 낮춘 프레임워크다.
+        RL 알고리즘 지식은 있지만 LLM 인프라는 낯선 연구자에게 최적의 출발점이다.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(4)">← 이전</a>
+    <span class="nav-counter">5 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(6)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

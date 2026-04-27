@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>전체 파이프라인 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 1 · 철학</span>
+    <span class="slide-num">8 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>전체 학습 파이프라인</h2>
+    <div class="diagram" style="flex:1;font-size:12.5px;">
+<span class="hl">┌──────────────────────────────────────────────────────────────────────┐</span>
+<span class="hl">│                        학습 사이클 (한 에피소드)                       │</span>
+<span class="hl">└──────────────────────────────────────────────────────────────────────┘</span>
+
+<span class="gr">  BaseEnv.reset()</span>          ──►  <span class="or">BaseAgent.reset()</span>
+  초기 관찰값 반환                   에이전트 상태 초기화
+         │                                  │
+         ▼                                  ▼
+  observation ──────────────► <span class="or">update_from_env(obs, reward=0, done=False)</span>
+                                            │
+                               chat_completions (메시지 준비)
+                                            │
+                               AgentExecutionEngine ──► <span class="hl">LLM 비동기 호출</span>
+                                            │
+                               response ◄──────────────────────────────
+                                            │
+                              <span class="or">update_from_model(response)</span> ──► Action
+                                            │
+         ◄──────────────────── <span class="gr">BaseEnv.step(action)</span>
+  (observation, <span class="gr">reward</span>, done, …)
+         │
+         ▼ done? ──► 에피소드 종료
+         │ no   ──► 다음 스텝 반복 (최대 max_steps)
+
+<span class="hl">  AgentExecutionEngine</span>: 위 루프를 수백 개 동시 실행 (비동기 병렬)
+  <span class="hl">AgentTrainer</span>:          trajectory → 어드밴티지 → 모델 업데이트
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(7)">← 이전</a>
+    <span class="nav-counter">8 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(9)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>FSDP vs Megatron — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 4 · verl</span>
+    <span class="slide-num">25 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>FSDP vs Megatron-LM — 분산 학습 전략 선택</h2>
+
+    <table>
+      <thead>
+        <tr><th>항목</th><th>FSDP (PyTorch)</th><th>Megatron-LM (NVIDIA)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>권장 모델 크기</strong></td>
+            <td><span class="badge green">~70B</span></td>
+            <td><span class="badge orange">70B 이상</span></td></tr>
+        <tr><td><strong>권장 GPU 수</strong></td>
+            <td>1~32</td><td>32개 이상</td></tr>
+        <tr><td><strong>설정 복잡도</strong></td>
+            <td>낮음</td><td>높음</td></tr>
+        <tr><td><strong>주요 용도</strong></td>
+            <td>연구·프로토타입</td><td>프로덕션·대형 모델</td></tr>
+        <tr><td><strong>요구사항</strong></td>
+            <td>PyTorch만</td><td>NVIDIA Apex, TransformerEngine 필요</td></tr>
+        <tr><td><strong>병렬화 방식</strong></td>
+            <td>Data Parallel (샤딩)</td><td>TP + PP + EP 조합</td></tr>
+      </tbody>
+    </table>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;">
+      <div>
+        <h3 style="margin-bottom:8px;">FSDP 설정</h3>
+        <pre><code class="language-yaml">actor_rollout_ref:
+  actor:
+    strategy: fsdp2  # PyTorch 2.4+ 권장
+    # 파라미터 오프로딩 (메모리 절약)
+    fsdp_config:
+      offload_policy: true
+    # Gradient checkpointing
+    gradient_checkpointing: true</code></pre>
+      </div>
+      <div>
+        <h3 style="margin-bottom:8px;">Megatron-LM 설정</h3>
+        <pre><code class="language-yaml">actor_rollout_ref:
+  actor:
+    strategy: megatron
+    megatron_config:
+      pipeline_model_parallel_size: 2
+      tensor_model_parallel_size: 4
+      # MoE 모델은 EP도 설정
+      expert_model_parallel_size: 4</code></pre>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(24)">← 이전</a>
+    <span class="nav-counter">25 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(26)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

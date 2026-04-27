@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>경로 B: SDK 방식 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 7 · 실습 가이드</span>
+    <span class="slide-num">37 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>경로 B: 기존 에이전트 활용 — SDK 방식</h2>
+    <p class="muted">LangGraph, SmolAgent 등 이미 에이전트 코드가 있다면 이 경로가 가장 빠르다.</p>
+
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:16px;flex:1;">
+      <pre style="overflow:auto;"><code class="language-python">from rllm import AgentTrainer
+from rllm.sdk import get_chat_client_async
+
+# ── 기존 에이전트 코드 (변경 없음) ────────────────────────────────────
+async def my_existing_agent(client, question):
+    response = await client.chat.completions.create(
+        model="your-model",
+        messages=[{"role": "user", "content": question}],
+    )
+    return response.choices[0].message.content
+
+# ── rLLM 연동: agent_run_func 작성 (이것만 추가) ───────────────────
+async def agent_run_func(question: str, answer: str, **kwargs) -> float:
+    # ① traced 클라이언트 생성 (한 줄 교체)
+    client = get_chat_client_async(
+        base_url="http://localhost:8000/v1", api_key="EMPTY"
+    )
+    # ② 기존 에이전트 코드 실행 (변경 없음)
+    result = await my_existing_agent(client, question)
+    # ③ 보상 계산 후 반환
+    return 1.0 if answer in result else 0.0
+
+# ── 학습 시작 ─────────────────────────────────────────────────────────
+trainer = AgentTrainer(
+    agent_run_func=agent_run_func,   # agent_class 대신 이것만
+    train_dataset=train_ds,
+    val_dataset=val_ds,
+    config={"algorithm.adv_estimator": "grpo",
+            "actor_rollout_ref.rollout.n": 4},
+    backend="verl",
+)
+trainer.train()</code></pre>
+
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="callout green">
+          <p><strong>변경량</strong>: 기존 에이전트 코드 0줄 수정.<br>
+          <code>agent_run_func</code>만 새로 작성.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">작동 원리</div>
+          <p>① <code>agent_run_func</code> 감지<br>
+          ② <code>AgentSdkTrainer</code> 자동 선택<br>
+          ③ traced 클라이언트가 모든 LLM 호출 자동 기록<br>
+          ④ float 반환값 → 보상으로 사용<br>
+          ⑤ 내부 RL 루프 실행</p>
+        </div>
+        <div class="card orange">
+          <div class="card-title">주의</div>
+          <p>외부 API 모델 (<code>engine_name="openai"</code>)은 trajectory 수집까지만 가능. 실제 gradient 업데이트는 로컬 vLLM 서버 필요.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(36)">← 이전</a>
+    <span class="nav-counter">37 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(38)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

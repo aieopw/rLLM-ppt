@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>백엔드 문제 정의 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.conflict-grid { display:grid; grid-template-columns:1fr 50px 1fr; gap:0; flex:1; }
+.conf-box { border-radius:10px; padding:16px 20px; display:flex; flex-direction:column; gap:10px; }
+.conf-box.gen  { background:rgba(88,166,255,.05); border:1.5px solid rgba(88,166,255,.25); }
+.conf-box.train{ background:rgba(188,140,255,.05); border:1.5px solid rgba(188,140,255,.25); }
+.conf-box h3 { font-size:16px; }
+.conf-box.gen   h3 { color:#58a6ff; }
+.conf-box.train h3 { color:#bc8cff; }
+.conf-center { display:flex; align-items:center; justify-content:center;
+  font-size:24px; color:#f85149; font-weight:700; }
+.cfg-item { background:#0d1117; border-radius:6px; padding:8px 12px; }
+.cfg-item .cfg-label { font-size:11px; color:#8b949e; margin-bottom:3px; }
+.cfg-item .cfg-val { font-size:13px; font-family:monospace; color:#e6edf3; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 4 · 학습 백엔드</span>
+    <span class="slide-num">23 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>왜 학습 백엔드가 중요한가?</h2>
+    <p class="muted">LLM RL 학습에서 <strong>생성(Rollout)</strong>과 <strong>학습(Training)</strong>의 최적 GPU 구성이 완전히 다르다.</p>
+
+    <div class="conflict-grid">
+      <div class="conf-box gen">
+        <h3>⚡ 생성(Rollout) 단계</h3>
+        <p style="font-size:14px;color:#8b949e;">LLM이 텍스트 생성. 자기회귀 특성으로 배치 병렬화가 중요.</p>
+        <div class="cfg-item">
+          <div class="cfg-label">최적 구성</div>
+          <div class="cfg-val">DP 크게, TP 작게<br>vLLM 추론 엔진 사용</div>
+        </div>
+        <div class="cfg-item">
+          <div class="cfg-label">예시</div>
+          <div class="cfg-val">DP=16, TP=2, PP=1</div>
+        </div>
+      </div>
+
+      <div class="conf-center">≠</div>
+
+      <div class="conf-box train">
+        <h3>🏋️ 학습(Training) 단계</h3>
+        <p style="font-size:14px;color:#8b949e;">역전파 + 파라미터 업데이트. 대규모 파라미터 분산이 중요.</p>
+        <div class="cfg-item">
+          <div class="cfg-label">최적 구성</div>
+          <div class="cfg-val">TP + PP 크게<br>Megatron-LM 활성화 저장</div>
+        </div>
+        <div class="cfg-item">
+          <div class="cfg-label">예시</div>
+          <div class="cfg-val">DP=4, TP=4, PP=2</div>
+        </div>
+      </div>
+    </div>
+
+    <table style="margin-top:8px;">
+      <thead><tr><th>기존 방식</th><th>문제점</th></tr></thead>
+      <tbody>
+        <tr><td><strong>분리 배포</strong> (생성/학습 서버 별도)</td>
+            <td>전환마다 네트워크로 파라미터 전송 → 통신 병목</td></tr>
+        <tr><td><strong>통합 배포</strong> (같은 GPU)</td>
+            <td>두 단계 중 하나에만 최적화 가능 → 처리량 손실</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(22)">← 이전</a>
+    <span class="nav-counter">23 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(24)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>rLLM 3줄 요약 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.summary-items { display:flex; flex-direction:column; gap:14px; flex:1; justify-content:center; }
+.summary-item { display:flex; gap:20px; align-items:flex-start;
+  background:#161b22; border-radius:10px; padding:18px 22px; border:1px solid #30363d; }
+.s-num { font-size:40px; font-weight:900; line-height:1; min-width:40px; }
+.s-content h3 { font-size:18px; margin-bottom:6px; }
+.s-content p { font-size:14px; color:#8b949e; line-height:1.6; }
+.item-1 .s-num { color:rgba(88,166,255,.5); }
+.item-2 .s-num { color:rgba(63,185,80,.5); }
+.item-3 .s-num { color:rgba(210,153,34,.5); }
+.item-1 { border-color:rgba(88,166,255,.2); }
+.item-2 { border-color:rgba(63,185,80,.2); }
+.item-3 { border-color:rgba(210,153,34,.2); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 8 · 마무리</span>
+    <span class="slide-num">39 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>rLLM 핵심 3줄 요약</h2>
+
+    <div class="summary-items">
+      <div class="summary-item item-1">
+        <div class="s-num">1</div>
+        <div class="s-content">
+          <h3 style="color:#58a6ff;">관심사 분리</h3>
+          <p>에이전트(<code>BaseAgent</code>)와 환경/보상 함수(<code>BaseEnv</code>)만 정의하면,
+          rLLM이 trajectory 수집·병렬화·RL 최적화 인프라를 모두 처리한다.
+          사용자 코드: 50~100줄. 직접 구현 시 필요한 수천 줄의 인프라는 rLLM이 대신한다.</p>
+        </div>
+      </div>
+
+      <div class="summary-item item-2">
+        <div class="s-num">2</div>
+        <div class="s-content">
+          <h3 style="color:#3fb950;">프레임워크 무관</h3>
+          <p>LangGraph, SmolAgent, OpenAI Agents SDK 등 어떤 에이전트 코드도
+          LLM 클라이언트 한 줄 교체만으로 RL 학습에 연결할 수 있다.
+          기존 에이전트 코드를 버리지 않아도 된다.</p>
+        </div>
+      </div>
+
+      <div class="summary-item item-3">
+        <div class="s-num">3</div>
+        <div class="s-content">
+          <h3 style="color:#d29922;">확장 가능</h3>
+          <p>단일 GPU 소규모 실험부터 671B 파라미터 모델 분산 학습까지 동일한 코드로 동작한다.
+          verl + FSDP → verl + Megatron-LM, 설정 변경만으로 전환 가능.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(38)">← 이전</a>
+    <span class="nav-counter">39 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(40)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

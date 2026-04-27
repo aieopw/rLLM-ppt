@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>SDK vs BaseAgent — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.vs-table { display:grid; grid-template-columns:1fr 1fr; gap:16px; flex:1; }
+.vs-card { background:#161b22; border-radius:10px; padding:18px 22px;
+  display:flex; flex-direction:column; gap:10px; }
+.vs-card.base { border:2px solid rgba(88,166,255,.3); }
+.vs-card.sdk  { border:2px solid rgba(63,185,80,.3); }
+.vs-card h3 { font-size:17px; }
+.vs-card.base h3 { color:#58a6ff; }
+.vs-card.sdk  h3 { color:#3fb950; }
+.vs-card .tag { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  padding:3px 10px; border-radius:10px; display:inline-block; margin-bottom:4px; }
+.vs-card.base .tag { background:rgba(88,166,255,.12); color:#58a6ff; }
+.vs-card.sdk  .tag { background:rgba(63,185,80,.12); color:#3fb950; }
+.vs-card ul li { font-size:14px; margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">Section 3 · rLLM SDK</span>
+    <span class="slide-num">19 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>두 가지 연동 방식 비교</h2>
+
+    <div class="vs-table">
+      <div class="vs-card base">
+        <div class="tag">방식 A</div>
+        <h3>BaseAgent / BaseEnv</h3>
+        <ul class="clean">
+          <li>에이전트를 처음부터 rLLM 스타일로 설계</li>
+          <li>에이전트 & 환경 두 클래스 모두 구현</li>
+          <li>세밀한 제어 가능 (멀티-턴, 도구 호출 등)</li>
+          <li>RL 연구 목적에 권장</li>
+        </ul>
+        <div style="background:#0d1117;border-radius:6px;padding:8px 12px;margin-top:auto;">
+          <div style="font-size:11px;color:#8b949e;">코드 작성량</div>
+          <div style="font-size:14px;color:#58a6ff;font-weight:700;">중간 (두 클래스 구현)</div>
+        </div>
+      </div>
+
+      <div class="vs-card sdk">
+        <div class="tag">방식 B · rLLM SDK</div>
+        <h3>agent_run_func</h3>
+        <ul class="clean">
+          <li>기존 LangGraph / SmolAgent / OpenAI 에이전트 활용</li>
+          <li>LLM 클라이언트 한 줄만 교체</li>
+          <li><code>agent_run_func</code> 하나만 작성</li>
+          <li>기존 에이전트 코드 재사용 시 권장</li>
+        </ul>
+        <div style="background:#0d1117;border-radius:6px;padding:8px 12px;margin-top:auto;">
+          <div style="font-size:11px;color:#8b949e;">코드 작성량</div>
+          <div style="font-size:14px;color:#3fb950;font-weight:700;">최소 (함수 하나)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><code>AgentTrainer</code>에 <code>agent_run_func</code>를 전달하면 자동으로 <code>AgentSdkTrainer</code>가 선택된다. 내부 RL 학습 루프는 동일하다.</p>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(18)">← 이전</a>
+    <span class="nav-counter">19 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(20)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

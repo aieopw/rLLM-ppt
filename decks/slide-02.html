@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>목차 — rLLM</title>
+<link rel="stylesheet" href="assets/hljs/github-dark.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; flex:1; }
+.toc-item { display:flex; align-items:center; gap:14px; background:#161b22;
+  border:1px solid #30363d; border-radius:8px; padding:11px 16px; cursor:default; }
+.toc-num { font-size:22px; font-weight:800; color:rgba(88,166,255,.25); min-width:32px; line-height:1; }
+.toc-info .toc-title { font-size:14px; font-weight:600; color:#e6edf3; }
+.toc-info .toc-time  { font-size:11px; color:#8b949e; margin-top:2px; }
+.toc-item.appendix { border-color:rgba(88,166,255,.2); }
+.toc-item.appendix .toc-num { color:rgba(188,140,255,.25); }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="progress"></div>
+  <header class="slide-header">
+    <span class="section-tag">목차</span>
+    <span class="slide-num">2 / 46</span>
+  </header>
+
+  <main class="slide-body">
+    <h2>전체 목차</h2>
+    <div class="toc-grid">
+      <div class="toc-item">
+        <span class="toc-num">0</span>
+        <div class="toc-info">
+          <div class="toc-title">오프닝 — 왜 지금 rLLM인가?</div>
+          <div class="toc-time">5분 · Slides 3–5</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">1</span>
+        <div class="toc-info">
+          <div class="toc-title">rLLM 철학과 설계 원칙</div>
+          <div class="toc-time">10분 · Slides 6–9</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">2</span>
+        <div class="toc-info">
+          <div class="toc-title">핵심 컴포넌트 Deep Dive</div>
+          <div class="toc-time">25분 · Slides 10–18</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">3</span>
+        <div class="toc-info">
+          <div class="toc-title">rLLM SDK — 기존 에이전트 연동</div>
+          <div class="toc-time">10분 · Slides 19–22</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">4</span>
+        <div class="toc-info">
+          <div class="toc-title">학습 백엔드: verl vs tinker</div>
+          <div class="toc-time">10분 · Slides 23–26</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">5</span>
+        <div class="toc-info">
+          <div class="toc-title">고급 기능 — 실전 활용</div>
+          <div class="toc-time">5분 · Slides 27–30</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">6</span>
+        <div class="toc-info">
+          <div class="toc-title">타 프레임워크 비교</div>
+          <div class="toc-time">10분 · Slides 31–34</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">7</span>
+        <div class="toc-info">
+          <div class="toc-title">실습 가이드</div>
+          <div class="toc-time">5분 · Slides 35–38</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <span class="toc-num">8</span>
+        <div class="toc-info">
+          <div class="toc-title">마무리 &amp; Q&amp;A</div>
+          <div class="toc-time">5분 · Slides 39–41</div>
+        </div>
+      </div>
+      <div class="toc-item appendix">
+        <span class="toc-num">A</span>
+        <div class="toc-info">
+          <div class="toc-title">부록 — 심층 자료</div>
+          <div class="toc-time">참고용 · Slides 42–46</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="slide-nav">
+    <a id="btn-prev" class="nav-btn" onclick="goTo(1)">← 이전</a>
+    <span class="nav-counter">2 / 46</span>
+    <a id="btn-next" class="nav-btn" onclick="goTo(3)">다음 →</a>
+  </nav>
+</div>
+<script src="assets/hljs/highlight.min.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
